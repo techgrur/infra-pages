@@ -185,36 +185,67 @@
   .work:hover .arrow { color: var(--green); transform: translate(2px, -2px); }
 
   /* ── 旅行 ── */
-  .trip {
-    display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px;
-    align-items: stretch; margin-bottom: 28px;
-  }
+  .trips { display: grid; gap: 18px; }
   .trip-card {
-    display: flex; flex-direction: column; padding: 32px;
+    display: block; padding: 30px 32px 26px;
     background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-    transition: border-color .22s ease;
+    transition: border-color .22s ease, background-color .22s ease;
   }
-  .trip-card:hover { border-color: var(--line-2); }
+  .trip-card:hover { border-color: var(--line-2); background: #141414; }
+  .trip-head {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    gap: 36px; align-items: start;
+  }
   .trip-card .no {
     font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--violet);
   }
-  .trip-card h3 { margin: 12px 0 10px; font-size: 24px; color: var(--ink); letter-spacing: -.01em; }
-  .trip-card p { font-size: 14.5px; color: var(--muted); }
-  .trip-card .meta {
-    margin-top: auto; padding-top: 20px;
-    font-family: var(--mono); font-size: 12px; color: var(--blue);
+  .trip-card h3 {
+    margin: 12px 0 12px; font-size: 24px; color: var(--ink); letter-spacing: -.01em;
   }
-  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .trip-card p { font-size: 14.5px; line-height: 1.8; color: var(--muted); }
+  .trip-card p + p { margin-top: 10px; }
+  .trip-card p strong { color: var(--ink-2); font-weight: 600; }
+  .trip-card .spots {
+    padding-left: 14px; border-left: 1px solid var(--line-2);
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.9;
+  }
+  .trip-facts {
+    display: grid; grid-template-columns: auto auto; gap: 16px 32px;
+    list-style: none; padding-top: 4px;
+  }
+  .trip-facts b {
+    display: block; font-family: var(--mono); font-size: 15px; font-weight: 600;
+    letter-spacing: .01em; color: var(--ink); white-space: nowrap;
+  }
+  .trip-facts span {
+    display: block; margin-top: 4px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .trip-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px 24px;
+    margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line);
+  }
+  .trip-foot .meta { font-family: var(--mono); font-size: 12px; color: var(--blue); }
+  .trip-foot .meta .lock { color: var(--gold); }
+  .trip-foot .note {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted);
+  }
+  .photos {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line);
+  }
   .photos figure { margin: 0; min-width: 0; }
   .photos img {
-    width: 100%; aspect-ratio: 3/2; object-fit: cover;
+    width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover;
     border: 1px solid var(--line); border-radius: 8px;
     filter: saturate(.92) brightness(.94);
     transition: filter .22s ease, border-color .22s ease;
   }
   .photos figure:hover img { filter: none; border-color: var(--line-2); }
   .photos figcaption {
-    margin-top: 7px; font-family: var(--mono); font-size: 10.5px;
+    margin-top: 8px; font-family: var(--mono); font-size: 10.5px;
     letter-spacing: .04em; color: var(--muted);
   }
 
@@ -262,8 +293,11 @@
   /* ── 响应式 ── */
   @media (max-width: 1024px) {
     .works { grid-template-columns: repeat(3, 1fr); }
-    .trip { grid-template-columns: 1fr; }
-    .photos { grid-template-columns: repeat(4, 1fr); }
+    .trip-head { grid-template-columns: 1fr; gap: 24px; }
+    .trip-facts { grid-template-columns: repeat(4, auto); justify-content: start; }
+  }
+  @media (max-width: 900px) {
+    .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 768px) {
     .wrap { padding: 0 24px; }
@@ -273,7 +307,6 @@
     .stat:nth-child(3) { border-left: 0; padding-left: 0; }
     .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
     .works { grid-template-columns: 1fr 1fr; }
-    .photos { grid-template-columns: 1fr 1fr; }
     section { padding: 72px 0; }
   }
   @media (max-width: 600px) {
@@ -289,6 +322,12 @@
     .feed-row { grid-template-columns: 1fr; gap: 4px; }
     .stats { grid-template-columns: 1fr 1fr; }
     .hero-link { font-size: 12px; }
+    .trip-card { padding: 24px 20px 20px; }
+    .trip-card h3 { font-size: 21px; }
+    .trip-facts { grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+    .trip-card .spots { font-size: 11.5px; }
+    .photos { gap: 10px; }
+    .photos figcaption { font-size: 10px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -322,7 +361,7 @@
   <h1>把想法，<br />盖成<span class="accent">看得见</span>的东西。</h1>
   <p class="lead">这里是老祖的个人角落 —— 三台免费 ARM 小机器，跑站点、记旅程、存台账。这个页面本身，也在上面。</p>
   <a class="hero-link" href="https://deck.205193.xyz/travel/">
-    最近一次出发：十字裤 · 黄金谷 11.5km
+    最近一次出发：乌龙古道 · 八都岕 12km
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
   </a>
 
@@ -405,19 +444,53 @@
   <div class="wrap">
     <p class="sec-no"><em>03</em> / Travel</p>
     <h2>最近的旅行</h2>
-    <div class="trip">
+
+    <div class="trips">
       <a class="trip-card" href="https://deck.205193.xyz/travel/">
-        <span class="no">2026-11-21 → 11-22 · 11.5 KM</span>
-        <h3>十字裤 · 黄金谷徒步</h3>
-        <p>余姚 · 四明山 —— 金钱松黄金古道、鹁鸪岩水帘洞、仰天湖、界碑头，深秋里最好看的一条环线。</p>
-        <span class="meta">打开路书站 → <span style="color:var(--gold)">有口令</span></span>
+        <div class="trip-head">
+          <div>
+            <span class="no">2026-11-28 · 最新一趟</span>
+            <h3>乌龙古道 · 八都岕</h3>
+            <p>浙江湖州长兴县小浦镇八都岕，导航到<strong>方山龙泉寺</strong>起步（长兴县小八线）。古道因途中的乌龙禅寺得名，全程徒步约 <strong>12 公里</strong>。</p>
+            <p>八都岕就是「十里古银杏长廊」，全长约 12.5 公里，3 万余株原生野银杏，其中百年以上的老树 2700 多株。相传汉光武帝刘秀曾在此八躲追兵，八都岕由此得名。</p>
+            <p class="spots">打卡点 17 个 —— 方山龙泉寺 · 乌龙古道入口 · 观心亭 · 试剑石 · 打卡石 · 云水亭 · 乌龙寺 …</p>
+          </div>
+          <ul class="trip-facts">
+            <li><b>12 km</b><span>全程</span></li>
+            <li><b>120–557 m</b><span>海拔</span></li>
+            <li><b>17</b><span>打卡点</span></li>
+            <li><b>11 月中–12 月上</b><span>最佳期</span></li>
+          </ul>
+        </div>
+        <div class="trip-foot">
+          <span class="meta">打开路书站 → <span class="lock">有口令</span></span>
+          <span class="note">照片待补</span>
+        </div>
       </a>
-      <div class="photos">
-        <figure><img src="img/p_1794909766696_0_037a7ea9.jpg" alt="金钱松林航拍" loading="lazy" width="600" height="400" /><figcaption>金钱松林 · 航拍</figcaption></figure>
-        <figure><img src="img/p_1794909766696_3_a116ec54.jpg" alt="鹁鸪岩水帘洞" loading="lazy" width="600" height="400" /><figcaption>鹁鸪岩水帘洞</figcaption></figure>
-        <figure><img src="img/p_1794909766696_4_7f42519a.jpg" alt="仰天湖环湖" loading="lazy" width="600" height="400" /><figcaption>仰天湖环湖</figcaption></figure>
-        <figure><img src="img/p_1794909766719_0_efce1553.jpg" alt="四明湖水杉林" loading="lazy" width="600" height="400" /><figcaption>四明湖水杉林</figcaption></figure>
-      </div>
+
+      <a class="trip-card" href="https://deck.205193.xyz/travel/">
+        <div class="trip-head">
+          <div>
+            <span class="no">2026-11-21 → 11-22 · 上一趟</span>
+            <h3>十字裤 · 黄金谷徒步</h3>
+            <p>余姚 · 四明山 —— 金钱松黄金古道、鹁鸪岩水帘洞、仰天湖、界碑头，深秋里最好看的一条环线。</p>
+          </div>
+          <ul class="trip-facts">
+            <li><b>11.5 km</b><span>全程</span></li>
+            <li><b>4</b><span>照片</span></li>
+          </ul>
+        </div>
+        <div class="photos">
+          <figure><img src="img/p_1794909766696_0_037a7ea9.jpg" alt="金钱松林航拍" loading="lazy" width="600" height="400" /><figcaption>金钱松林 · 航拍</figcaption></figure>
+          <figure><img src="img/p_1794909766696_3_a116ec54.jpg" alt="鹁鸪岩水帘洞" loading="lazy" width="600" height="400" /><figcaption>鹁鸪岩水帘洞</figcaption></figure>
+          <figure><img src="img/p_1794909766696_4_7f42519a.jpg" alt="仰天湖环湖" loading="lazy" width="600" height="400" /><figcaption>仰天湖环湖</figcaption></figure>
+          <figure><img src="img/p_1794909766719_0_efce1553.jpg" alt="四明湖水杉林" loading="lazy" width="600" height="400" /><figcaption>四明湖水杉林</figcaption></figure>
+        </div>
+        <div class="trip-foot">
+          <span class="meta">打开路书站 → <span class="lock">有口令</span></span>
+          <span class="note">2026-11 · 四明山</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
