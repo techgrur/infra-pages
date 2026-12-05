@@ -3,174 +3,347 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>老祖 · Personal Site</title>
+<meta name="theme-color" content="#000000" />
+<meta name="description" content="老祖的个人站点 —— 跑在三台 Oracle Cloud 免费 ARM 实例上。" />
+<title>老祖 · 个人站 · LAOZU</title>
 <style>
   :root {
-    --bg: #0f0f10;
-    --bg2: #151517;
-    --ink: #eceae4;
-    --muted: #8f8d86;
-    --line: #26262a;
-    --accent: #d8c49a;
-    --accent2: #8fa8ff;
-    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
-    --sans: -apple-system, "PingFang SC", "Segoe UI", sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+    --bg: #000000;
+    --surface: #121212;
+    --surface-2: #0a0e27;
+    --ink: #ffffff;
+    --ink-2: #e0e0e0;
+    --muted: #a6a6a6;
+    --line: #1e1e1e;
+    --line-2: #2c2c2c;
+    --green: #6ef2a0;
+    --blue: #7ab8ff;
+    --gold: #e8c87a;
+    --violet: #b79cff;
+    --sans: "Outfit", "Work Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --max: 1120px;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     background: var(--bg);
-    color: var(--ink);
+    color: var(--ink-2);
     font-family: var(--sans);
-    line-height: 1.85;
+    line-height: 1.75;
+    font-size: 16px;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 
-  /* ── 顶部导航 ── */
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+  .skip {
+    position: absolute; left: 16px; top: -80px; z-index: 50;
+    background: var(--ink); color: #000; padding: 12px 18px; border-radius: 6px;
+    font-size: 14px; transition: top .2s;
+  }
+  .skip:focus { top: 12px; }
+
+  /* ── 导航 ── */
   nav {
-    position: sticky; top: 0; z-index: 10;
-    backdrop-filter: blur(14px);
-    background: rgba(15,15,16,.78);
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(0,0,0,.86);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
-  .nav-in { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-  .logo { font-family: var(--mono); font-size: 13px; letter-spacing: .18em; color: var(--accent); }
-  .logo b { color: var(--ink); font-weight: 600; }
-  nav ul { display: flex; gap: 28px; list-style: none; }
-  nav a.lk { font-size: 13px; color: var(--muted); letter-spacing: .06em; transition: color .2s; }
-  nav a.lk:hover { color: var(--ink); }
+  .nav-in {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; min-height: 72px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 44px; font-family: var(--mono); font-size: 12px;
+    letter-spacing: .22em; color: var(--ink); text-transform: uppercase;
+  }
+  .brand .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 10px rgba(110,242,160,.55);
+  }
+  .brand span { color: var(--muted); }
+  nav ul { display: flex; align-items: center; gap: 4px; list-style: none; }
+  nav a.lk {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+    font-size: 13.5px; color: var(--muted); letter-spacing: .04em;
+    border-radius: 6px; transition: color .2s ease, background-color .2s ease;
+  }
+  nav a.lk:hover, nav a.lk:focus-visible { color: var(--ink); background: #121212; }
 
-  /* ── Hero ── */
-  .hero { padding: 130px 0 110px; position: relative; overflow: hidden; }
-  .hero::after {
-    content: ""; position: absolute; right: -180px; top: -120px;
-    width: 520px; height: 520px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(216,196,154,.07), transparent 65%);
-    pointer-events: none;
+  /* ── 首屏 ── */
+  .hero { padding: 120px 0 96px; }
+  .kicker {
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: .24em;
+    text-transform: uppercase; color: var(--green);
   }
-  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .3em; color: var(--accent); text-transform: uppercase; }
   h1 {
-    font-family: var(--serif);
-    font-size: clamp(44px, 8vw, 76px);
-    font-weight: 700; line-height: 1.18; margin: 26px 0 8px; letter-spacing: .02em;
+    margin: 28px 0 0; max-width: 16em;
+    font-size: clamp(44px, 7.2vw, 84px); font-weight: 700;
+    line-height: 1.04; letter-spacing: -.02em; color: var(--ink);
   }
-  h1 em { font-style: normal; color: var(--accent); }
-  .hero p.lead { font-size: 17px; color: var(--muted); max-width: 34em; margin-top: 22px; }
-  .hero p.next { margin-top: 12px; font-size: 13.5px; }
-  .hero p.next a { color: var(--accent); border-bottom: 1px solid rgba(216,196,154,.35); padding-bottom: 2px; }
-  .hero p.next a:hover { border-bottom-color: var(--accent); }
-  .hero .cta { margin-top: 42px; display: flex; gap: 16px; flex-wrap: wrap; }
+  h1 .accent { color: var(--gold); }
+  .lead {
+    margin-top: 30px; max-width: 34em;
+    font-size: 17px; line-height: 1.85; color: var(--ink-2);
+  }
+  .hero-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; margin-top: 18px;
+    font-family: var(--mono); font-size: 13px; color: var(--blue);
+    border-bottom: 1px solid rgba(122,184,255,.28);
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .hero-link:hover { border-bottom-color: var(--blue); }
+  .hero-link svg { transition: transform .2s ease; }
+  .hero-link:hover svg { transform: translate(2px, -2px); }
+
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
   .btn {
-    display: inline-block; padding: 11px 26px; border-radius: 999px;
-    font-size: 13.5px; letter-spacing: .05em;
-    border: 1px solid var(--line); color: var(--ink);
-    transition: all .25s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 0 26px; border-radius: 8px;
+    border: 1px solid var(--line-2); color: var(--ink); background: transparent;
+    font-size: 14px; letter-spacing: .03em;
+    transition: border-color .22s ease, background-color .22s ease, color .22s ease, transform .22s ease;
   }
-  .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-  .btn.solid { background: var(--accent); color: #171310; border-color: var(--accent); font-weight: 600; }
-  .btn.solid:hover { color: #171310; filter: brightness(1.06); }
+  .btn:hover { border-color: var(--green); color: var(--green); transform: translateY(-1px); }
+  .btn.solid { background: var(--ink); color: #000; border-color: var(--ink); font-weight: 600; }
+  .btn.solid:hover { background: var(--gold); border-color: var(--gold); color: #000; }
+
+  /* ── 数据条 ── */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    margin-top: 80px;
+  }
+  .stat { padding: 26px 0; }
+  .stat + .stat { border-left: 1px solid var(--line); padding-left: 28px; }
+  .stat b {
+    display: block; font-size: 30px; font-weight: 600; letter-spacing: -.02em;
+    color: var(--ink); line-height: 1.1;
+  }
+  .stat span {
+    display: block; margin-top: 6px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted);
+  }
 
   /* ── 分区 ── */
-  section { padding: 86px 0; border-top: 1px solid var(--line); }
-  .sec-title {
-    font-family: var(--mono); font-size: 12px; letter-spacing: .3em;
-    color: var(--accent); text-transform: uppercase; margin-bottom: 34px;
+  section { padding: 96px 0; border-top: 1px solid var(--line); }
+  .sec-no {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--muted);
   }
-  h2 { font-family: var(--serif); font-size: 30px; font-weight: 700; margin-bottom: 26px; letter-spacing: .02em; }
-  section p { color: #c9c7c0; font-size: 15.5px; margin-bottom: 16px; }
-  section p strong { color: var(--ink); font-weight: 600; }
+  .sec-no em { font-style: normal; color: var(--green); }
+  h2 {
+    margin: 14px 0 32px; font-size: clamp(28px, 3.2vw, 40px);
+    font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--ink);
+  }
+  .body p { max-width: 40em; font-size: 16px; color: var(--ink-2); margin-bottom: 18px; }
+  .body p:last-child { margin-bottom: 0; }
+  .body strong { color: var(--ink); font-weight: 600; }
 
-  /* ── 作品卡 ── */
-  .works { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
+  /* ── 作品 ── */
+  .works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .work {
-    display: block;
-    border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px;
-    background: linear-gradient(180deg, var(--bg2), var(--bg));
-    transition: border-color .25s, transform .25s;
+    position: relative; display: flex; flex-direction: column;
+    min-height: 210px; padding: 26px 24px 24px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px;
+    transition: border-color .22s ease, background-color .22s ease, transform .22s ease;
   }
-  .work:hover { border-color: #3a3a40; transform: translateY(-3px); }
-  .work .no { font-family: var(--mono); font-size: 11px; color: var(--accent2); letter-spacing: .1em; }
-  .work h3 { font-family: var(--serif); font-size: 19px; margin: 12px 0 8px; }
-  .work p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.7; }
-  .work p .hint { color: var(--accent); font-size: 12.5px; letter-spacing: .04em; }
+  .work:hover, .work:focus-visible {
+    border-color: var(--line-2); background: #151515; transform: translateY(-3px);
+  }
+  .work .no {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
+    color: var(--muted);
+  }
+  .work h3 {
+    margin: 14px 0 10px; font-size: 19px; font-weight: 600;
+    letter-spacing: -.01em; color: var(--ink);
+  }
+  .work p { font-size: 14px; line-height: 1.7; color: var(--muted); }
+  .work .meta {
+    margin-top: auto; padding-top: 18px;
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: var(--blue);
+  }
+  .work .meta .lock { color: var(--gold); }
+  .work.link::after {
+    content: ""; position: absolute; inset: 0; border-radius: 10px;
+  }
+  .work .arrow {
+    position: absolute; top: 22px; right: 22px; color: var(--line-2);
+    transition: color .22s ease, transform .22s ease;
+  }
+  .work:hover .arrow { color: var(--green); transform: translate(2px, -2px); }
 
-  /* ── 旅行照片带 ── */
-  .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
-  .photos figure { min-width: 0; margin: 0; }
-  .photos img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; display: block; border-radius: 10px; border: 1px solid var(--line); transition: border-color .25s; }
-  .photos:hover img { border-color: #3a3a40; }
-  .photos figcaption { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-align: center; margin-top: 7px; letter-spacing: .02em; }
+  /* ── 旅行 ── */
+  .trip {
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px;
+    align-items: stretch; margin-bottom: 28px;
+  }
+  .trip-card {
+    display: flex; flex-direction: column; padding: 32px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    transition: border-color .22s ease;
+  }
+  .trip-card:hover { border-color: var(--line-2); }
+  .trip-card .no {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--violet);
+  }
+  .trip-card h3 { margin: 12px 0 10px; font-size: 24px; color: var(--ink); letter-spacing: -.01em; }
+  .trip-card p { font-size: 14.5px; color: var(--muted); }
+  .trip-card .meta {
+    margin-top: auto; padding-top: 20px;
+    font-family: var(--mono); font-size: 12px; color: var(--blue);
+  }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .photos figure { margin: 0; min-width: 0; }
+  .photos img {
+    width: 100%; aspect-ratio: 3/2; object-fit: cover;
+    border: 1px solid var(--line); border-radius: 8px;
+    filter: saturate(.92) brightness(.94);
+    transition: filter .22s ease, border-color .22s ease;
+  }
+  .photos figure:hover img { filter: none; border-color: var(--line-2); }
+  .photos figcaption {
+    margin-top: 7px; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: .04em; color: var(--muted);
+  }
 
-  /* ── 最近动态 ── */
-  .feed { margin-top: 8px; }
-  .feed-row { display: flex; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; color: #c9c7c0; }
-  .feed-row:last-child { border-bottom: 0; }
-  .feed-row time { flex: 0 0 100px; font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .04em; }
+  /* ── 动态 ── */
+  .feed { border-top: 1px solid var(--line); }
+  .feed-row {
+    display: grid; grid-template-columns: 118px 1fr; gap: 20px;
+    padding: 18px 0; border-bottom: 1px solid var(--line);
+    transition: background-color .2s ease;
+  }
+  .feed-row:hover { background: rgba(255,255,255,.02); }
+  .feed-row time {
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em;
+    color: var(--green); padding-top: 2px;
+  }
+  .feed-row span { font-size: 15px; color: var(--ink-2); }
 
   /* ── 联系 ── */
-  .contact-row { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
-  .contact-row a {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 18px 22px; border: 1px solid var(--line); border-radius: 12px;
-    transition: all .25s; font-size: 15px;
+  .contact { display: grid; gap: 12px; max-width: 640px; }
+  .contact a {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 64px; padding: 18px 22px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+    font-size: 15px; color: var(--ink-2);
+    transition: border-color .22s ease, color .22s ease;
   }
-  .contact-row a:hover { border-color: var(--accent); background: rgba(216,196,154,.04); }
-  .contact-row .arr { font-family: var(--mono); color: var(--muted); }
-  .contact-row a:hover .arr { color: var(--accent); }
+  .contact a:hover { border-color: var(--blue); color: var(--ink); }
+  .contact .left { display: inline-flex; align-items: center; gap: 12px; }
+  .contact .left svg { color: var(--muted); flex: none; }
+  .contact a:hover .left svg { color: var(--blue); }
+  .contact .arr { color: var(--muted); flex: none; }
+  .contact a:hover .arr { color: var(--blue); }
 
   footer {
-    border-top: 1px solid var(--line); padding: 34px 0 46px;
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    font-family: var(--mono); font-size: 11.5px; color: var(--dim, #55534e); letter-spacing: .06em;
+    border-top: 1px solid var(--line); padding: 36px 0 56px;
   }
-  footer span { color: #55534e; }
+  .foot-in {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 14px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .foot-in .ok { color: var(--green); }
 
-  .fade { opacity: 0; transform: translateY(18px); animation: up .8s ease forwards; }
-  .d1 { animation-delay: .05s; } .d2 { animation-delay: .18s; } .d3 { animation-delay: .32s; }
-  @keyframes up { to { opacity: 1; transform: none; } }
-
-  @media (max-width: 640px) {
-    .hero { padding: 90px 0 70px; }
+  /* ── 响应式 ── */
+  @media (max-width: 1024px) {
+    .works { grid-template-columns: repeat(3, 1fr); }
+    .trip { grid-template-columns: 1fr; }
+    .photos { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 24px; }
+    .hero { padding: 84px 0 72px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat { padding: 22px 0; }
+    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .works { grid-template-columns: 1fr 1fr; }
+    .photos { grid-template-columns: 1fr 1fr; }
+    section { padding: 72px 0; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .nav-in { min-height: 64px; }
+    nav ul { gap: 0; }
+    nav a.lk { padding: 0 9px; font-size: 12.5px; }
+    .brand span { display: none; }
+    h1 { font-size: clamp(38px, 11vw, 48px); }
+    .lead { font-size: 15.5px; }
     .works { grid-template-columns: 1fr; }
-    .photos { grid-template-columns: repeat(2, 1fr); }
-    nav ul { gap: 16px; }
-    nav a.lk { font-size: 12px; }
+    .work { min-height: 0; }
+    .feed-row { grid-template-columns: 1fr; gap: 4px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .hero-link { font-size: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      transition-duration: .001ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">跳到正文</a>
 
-<nav>
+<nav aria-label="主导航">
   <div class="wrap nav-in">
-    <a class="logo" href="#">LAOZU<b>·SITE</b></a>
+    <a class="brand" href="#top"><span class="dot"></span>LAOZU <span>/ 205193</span></a>
     <ul>
       <li><a class="lk" href="#about">关于</a></li>
       <li><a class="lk" href="#works">作品</a></li>
       <li><a class="lk" href="#travel">旅行</a></li>
+      <li><a class="lk" href="#recent">动态</a></li>
       <li><a class="lk" href="#contact">联系</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="hero wrap">
-  <div class="kicker fade d1">Oracle Cloud · ARM · Online</div>
-  <h1 class="fade d2">把想法，<br />盖成<em>看得见</em>的东西。</h1>
-  <p class="lead fade d3">这里是老祖的个人角落 —— 折腾服务器、攒设计、写点东西。这个页面本身，就跑在免费的小服务器上。</p>
-  <p class="next fade d3"><a href="https://deck.205193.xyz/travel/">下一次出发：11月21日 十字裤 · 黄金谷徒步 →</a></p>
-  <div class="cta fade d3">
+<main id="main">
+<header class="hero wrap" id="top">
+  <p class="kicker">Oracle Free Tier · 3 × ARM · Online</p>
+  <h1>把想法，<br />盖成<span class="accent">看得见</span>的东西。</h1>
+  <p class="lead">这里是老祖的个人角落 —— 三台免费 ARM 小机器，跑站点、记旅程、存台账。这个页面本身，也在上面。</p>
+  <a class="hero-link" href="https://deck.205193.xyz/travel/">
+    最近一次出发：十字裤 · 黄金谷 11.5km
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+  </a>
+
+  <div class="cta">
     <a class="btn solid" href="#works">看看作品</a>
     <a class="btn" href="#contact">联系我</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>3</b><span>ARM 实例</span></div>
+    <div class="stat"><b>4</b><span>vCPU 合计</span></div>
+    <div class="stat"><b>24 GB</b><span>内存合计</span></div>
+    <div class="stat"><b>¥0</b><span>每月成本</span></div>
   </div>
 </header>
 
 <section id="about">
-  <div class="wrap">
-    <div class="sec-title">01 / About</div>
-    <h2>关于这里</h2>
-    <p>这个页面现在由<strong>两台 Oracle Cloud 免费 ARM 实例</strong>托管：一台 1 核 6G 负责跑站点和服务，一台 2 核 12G 做跳板与备份。</p>
+  <div class="wrap body">
+    <p class="sec-no"><em>01</em> / About</p>
+    <h2>关于这台机器</h2>
+    <p>这个页面跑在<strong>三台 Oracle Cloud 免费 ARM 实例</strong>上：161 负责站点与服务，132 做跳板与备份，12 月 3 日新开的 <strong>a1-arm-4</strong> 加入轮换。合计 4 核 24G，每月成本 0。</p>
     <p>当初为了把它们抢到手写的 7×24 抢机机器人早已功成身退；机器到手之后，页面照旧安安静静地把每一个字递给访客。</p>
     <p>小机器，认真活。<strong>这就是这台服务器的态度。</strong></p>
   </div>
@@ -178,39 +351,51 @@
 
 <section id="works">
   <div class="wrap">
-    <div class="sec-title">02 / Works</div>
+    <p class="sec-no"><em>02</em> / Works</p>
     <h2>正在做的事</h2>
     <div class="works">
-      <a class="work" href="https://deck.205193.xyz/">
-        <div class="no">NO.01</div>
+      <a class="work link" href="https://deck.205193.xyz/">
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        <span class="no">NO.01</span>
         <h3>服务器看板</h3>
-        <p>两台实例的实时状态监控：CPU、内存、磁盘与网络走势。地址：deck.205193.xyz</p>
+        <p>三台实例的实时状态：CPU、内存、磁盘与网络走势，一个页面看全。</p>
+        <span class="meta">deck.205193.xyz</span>
       </a>
+
       <div class="work">
-        <div class="no">NO.02</div>
+        <span class="no">NO.02</span>
         <h3>ARM 抢机机器人</h3>
-        <p>7×24 小时轮询云资源池的自动化脚本，已功成身退 —— 成功抢到两台 ARM 实例，现在整个站点跑在它们上面。</p>
+        <p>7×24 轮询云资源池的自动化脚本，已功成身退。站点现在就跑在它抢回来的机器上。</p>
       </div>
+
       <div class="work">
-        <div class="no">NO.03</div>
+        <span class="no">NO.03</span>
         <h3>个人主页</h3>
-        <p>你现在看到的这个页面 —— 单文件、零依赖、纯手工排版，加载不到 0.4 秒。</p>
+        <p>你看到的这一页：单文件、零依赖、纯手写，加载不到 0.4 秒。</p>
       </div>
-      <a class="work" href="https://deck.205193.xyz/travel/">
-        <div class="no">NO.05</div>
+
+      <a class="work link" href="https://deck.205193.xyz/travel/">
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        <span class="no">NO.04</span>
         <h3>旅行路书</h3>
-        <p>每次出行的行程、打卡点与花费记录，手机路上随手记，回来电脑上翻。入口：deck.205193.xyz/travel/ <span class="hint">→ 有口令，私人内容</span></p>
-        <p><span class="hint">已收录 1 趟 · 16 站 · 9 张照片・7 站</span></p>
+        <p>每次出行的行程、打卡点与花费，手机路上记，回来电脑上翻。</p>
+        <span class="meta">1 趟 · 16 站 · 9 张照片 <span class="lock">· 有口令</span></span>
       </a>
-      <a class="work" href="https://deck.205193.xyz/anime/">
-        <div class="no">NO.06</div>
+
+      <a class="work link" href="https://deck.205193.xyz/anime/">
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        <span class="no">NO.05</span>
         <h3>追番笔记</h3>
-        <p>在看的番与评分，顺手记一笔。入口：deck.205193.xyz/anime/ <span class="hint">→ 有口令，私人内容</span></p>
+        <p>在看的番与评分，顺手记一笔。</p>
+        <span class="meta">deck.205193.xyz/anime/ <span class="lock">· 有口令</span></span>
       </a>
-      <a class="work" href="https://deck.205193.xyz/rent/">
-        <div class="no">NO.07</div>
+
+      <a class="work link" href="https://deck.205193.xyz/rent/">
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        <span class="no">NO.06</span>
         <h3>房租台账</h3>
-        <p>10 条台账・5 处房产 + 4 个车位的合同期与收款，点标记已收自动顺延下一期。入口：deck.205193.xyz/rent/ <span class="hint">→ 有口令，私人内容</span></p>
+        <p>10 条台账 · 5 处房产 + 4 个车位，点标记已收自动顺延下一期。</p>
+        <span class="meta">deck.205193.xyz/rent/ <span class="lock">· 有口令</span></span>
       </a>
     </div>
   </div>
@@ -218,54 +403,67 @@
 
 <section id="travel">
   <div class="wrap">
-    <div class="sec-title">03 / Travel</div>
+    <p class="sec-no"><em>03</em> / Travel</p>
     <h2>最近的旅行</h2>
-    <div class="works">
-      <a class="work" href="https://deck.205193.xyz/travel/">
-        <div class="no">NEXT · 2026-11-21 → 11-22</div>
+    <div class="trip">
+      <a class="trip-card" href="https://deck.205193.xyz/travel/">
+        <span class="no">2026-11-21 → 11-22 · 11.5 KM</span>
         <h3>十字裤 · 黄金谷徒步</h3>
-        <p>余姚 · 四明山 —— 金钱松黄金古道、鹁鸪岩水帘洞、仰天湖、界碑头，11.5km 秋色环线，深秋颜值巅峰。两份路书已备好，在路书站待命。</p>
-        <p><span class="hint">→ 打开路书站（有口令）</span></p>
+        <p>余姚 · 四明山 —— 金钱松黄金古道、鹁鸪岩水帘洞、仰天湖、界碑头，深秋里最好看的一条环线。</p>
+        <span class="meta">打开路书站 → <span style="color:var(--gold)">有口令</span></span>
       </a>
+      <div class="photos">
+        <figure><img src="img/p_1794909766696_0_037a7ea9.jpg" alt="金钱松林航拍" loading="lazy" width="600" height="400" /><figcaption>金钱松林 · 航拍</figcaption></figure>
+        <figure><img src="img/p_1794909766696_3_a116ec54.jpg" alt="鹁鸪岩水帘洞" loading="lazy" width="600" height="400" /><figcaption>鹁鸪岩水帘洞</figcaption></figure>
+        <figure><img src="img/p_1794909766696_4_7f42519a.jpg" alt="仰天湖环湖" loading="lazy" width="600" height="400" /><figcaption>仰天湖环湖</figcaption></figure>
+        <figure><img src="img/p_1794909766719_0_efce1553.jpg" alt="四明湖水杉林" loading="lazy" width="600" height="400" /><figcaption>四明湖水杉林</figcaption></figure>
+      </div>
     </div>
-    <a class="photos" href="https://deck.205193.xyz/travel/" aria-label="打开路书站看全部照片">
-      <figure><img src="img/p_1794909766696_0_037a7ea9.jpg" alt="金钱松林航拍" loading="lazy" /><figcaption>金钱松林 · 航拍</figcaption></figure>
-      <figure><img src="img/p_1794909766696_3_a116ec54.jpg" alt="鹁鸪岩水帘洞" loading="lazy" /><figcaption>鹁鸪岩水帘洞</figcaption></figure>
-      <figure><img src="img/p_1794909766696_4_7f42519a.jpg" alt="仰天湖环湖" loading="lazy" /><figcaption>仰天湖环湖</figcaption></figure>
-      <figure><img src="img/p_1794909766719_0_efce1553.jpg" alt="四明湖水杉林" loading="lazy" /><figcaption>四明湖水杉林</figcaption></figure>
-    </a>
   </div>
 </section>
 
 <section id="recent">
   <div class="wrap">
-    <div class="sec-title">04 / Recent</div>
+    <p class="sec-no"><em>04</em> / Recent</p>
     <h2>最近动态</h2>
     <div class="feed">
-      <div class="feed-row"><time>2026-11-18</time><span>主站首页丰富化：作品区 6 卡、旅行区 4 张照片带。</span></div>
-      <div class="feed-row"><time>2026-11-18</time><span>云海混合网络构架：家里 R66S 与云上两台 ARM 连成一张网。</span></div>
-      <div class="feed-row"><time>2026-11-18</time><span>房租台账自动顺延：点标记已收，合同期自动生成下一期。</span></div>
-      <div class="feed-row"><time>2026-11-17</time><span>旅行路书站上线：十字裤 · 黄金谷徒步，16 站、9 张照片・7 站。</span></div>
-      <div class="feed-row"><time>2026-11-17</time><span>R66S 自动备份：每周快照，配置一变就备份。</span></div>
+      <div class="feed-row"><time>2026-12-05</time><span>个人主页重设计：深色极客风，单文件零依赖，速度不变。</span></div>
+      <div class="feed-row"><time>2026-12-03</time><span>第三台 ARM 开通：a1-arm-4 加入轮换，三台合计 4 核 24G，成本仍是 0。</span></div>
+      <div class="feed-row"><time>2026-12-01</time><span>备份体系复核通过：Mac 周日全量、161 周包、132 副本三条线全部对得上。</span></div>
+      <div class="feed-row"><time>2026-11-30</time><span>Muse 记忆每日备份全链路跑通：定时打包 → Mac 中转 → 161 留存 3 天。</span></div>
+      <div class="feed-row"><time>2026-11 下旬</time><span>家里 Mac 与单位 Mac 的 WireGuard 打通，两边互访不用再绕。</span></div>
     </div>
   </div>
 </section>
 
 <section id="contact">
   <div class="wrap">
-    <div class="sec-title">05 / Contact</div>
+    <p class="sec-no"><em>05</em> / Contact</p>
     <h2>找到我</h2>
-    <div class="contact-row">
-      <a href="mailto:205193@qq.com"><span>邮箱 · 205193@qq.com</span><span class="arr">→</span></a>
-      <a href="https://deck.205193.xyz/"><span>服务器看板 · Server Deck</span><span class="arr">→</span></a>
+    <div class="contact">
+      <a href="mailto:205193@qq.com">
+        <span class="left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          邮箱 · 205193@qq.com
+        </span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a href="https://deck.205193.xyz/">
+        <span class="left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 17.5h.01"/></svg>
+          服务器看板 · Server Deck
+        </span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
-  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-    <span>© 2026 LAOZU · BUILT ON ORACLE FREE TIER</span>
-    <span>UPTIME IS AN ATTITUDE</span>
+  <div class="wrap foot-in">
+    <span>© 2026 LAOZU · Built on Oracle Free Tier</span>
+    <span class="ok">Uptime is an attitude</span>
   </div>
 </footer>
 
