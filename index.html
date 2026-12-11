@@ -13,7 +13,8 @@
     --surface-2: #0a0e27;
     --ink: #ffffff;
     --ink-2: #e0e0e0;
-    --muted: #a6a6a6;
+    --muted: #b8b8b8;
+    --muted-hi: #cdcdcd;
     --line: #1e1e1e;
     --line-2: #2c2c2c;
     --green: #6ef2a0;
@@ -78,14 +79,31 @@
   nav a.lk:hover, nav a.lk:focus-visible { color: var(--ink); background: #121212; }
 
   /* ── 首屏 ── */
-  .hero { padding: 120px 0 96px; }
+  /* 用长写法，避免把 .wrap 的左右内边距覆盖成 0（原简写导致首屏贴边） */
+  .hero { padding-top: 104px; padding-bottom: 96px; }
+  .hero-top {
+    display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr);
+    gap: 0 60px; align-items: center;
+  }
+  .hero-copy { min-width: 0; }
+  .hero-figure { margin: 0; min-width: 0; }
+  .hero-figure img {
+    width: 100%; height: auto; aspect-ratio: 5/6; object-fit: cover;
+    object-position: center 34%;
+    border: 1px solid var(--line); border-radius: 12px;
+    filter: saturate(.94) brightness(.96);
+  }
+  .hero-figure figcaption {
+    margin-top: 10px; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: .06em; color: var(--muted-hi);
+  }
   .kicker {
     font-family: var(--mono); font-size: 11.5px; letter-spacing: .24em;
     text-transform: uppercase; color: var(--green);
   }
   h1 {
     margin: 28px 0 0; max-width: 16em;
-    font-size: clamp(44px, 7.2vw, 84px); font-weight: 700;
+    font-size: clamp(40px, 6.4vw, 64px); font-weight: 700;
     line-height: 1.04; letter-spacing: -.02em; color: var(--ink);
   }
   h1 .accent { color: var(--gold); }
@@ -131,14 +149,14 @@
   .stat span {
     display: block; margin-top: 6px;
     font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--muted);
+    text-transform: uppercase; color: var(--muted-hi);
   }
 
   /* ── 分区 ── */
   section { padding: 96px 0; border-top: 1px solid var(--line); }
   .sec-no {
     font-family: var(--mono); font-size: 11px; letter-spacing: .2em;
-    text-transform: uppercase; color: var(--muted);
+    text-transform: uppercase; color: var(--muted-hi);
   }
   .sec-no em { font-style: normal; color: var(--green); }
   h2 {
@@ -148,6 +166,17 @@
   .body p { max-width: 40em; font-size: 16px; color: var(--ink-2); margin-bottom: 18px; }
   .body p:last-child { margin-bottom: 0; }
   .body strong { color: var(--ink); font-weight: 600; }
+  .idline {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin: -18px 0 30px; padding: 6px 14px;
+    border: 1px solid var(--line-2); border-radius: 999px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .1em;
+    color: var(--muted-hi);
+  }
+  .idline::before {
+    content: ""; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--gold);
+  }
 
   /* ── 作品 ── */
   .works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -158,12 +187,20 @@
     border-radius: 10px;
     transition: border-color .22s ease, background-color .22s ease, transform .22s ease;
   }
-  .work:hover, .work:focus-visible {
+  .work.link:hover, .work.link:focus-visible {
     border-color: var(--line-2); background: #151515; transform: translateY(-3px);
+  }
+  .work.static { cursor: default; }
+  .work .badge {
+    position: absolute; top: 20px; right: 20px;
+    padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
+    line-height: 1.3; text-transform: uppercase; color: var(--muted-hi);
+    background: #0d0d0d; white-space: nowrap;
   }
   .work .no {
     font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
-    color: var(--muted);
+    color: var(--muted-hi);
   }
   .work h3 {
     margin: 14px 0 10px; font-size: 19px; font-weight: 600;
@@ -220,7 +257,7 @@
   .trip-facts span {
     display: block; margin-top: 4px;
     font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
-    text-transform: uppercase; color: var(--muted);
+    text-transform: uppercase; color: var(--muted-hi);
   }
   .trip-foot {
     display: flex; align-items: center; justify-content: space-between;
@@ -230,7 +267,7 @@
   .trip-foot .meta { font-family: var(--mono); font-size: 12px; color: var(--blue); }
   .trip-foot .meta .lock { color: var(--gold); }
   .trip-foot .note {
-    font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted);
+    font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted-hi);
   }
   .photos {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
@@ -247,7 +284,7 @@
   .photos figure:hover img { filter: none; border-color: var(--line-2); }
   .photos figcaption {
     margin-top: 8px; font-family: var(--mono); font-size: 10.5px;
-    letter-spacing: .04em; color: var(--muted);
+    letter-spacing: .04em; color: var(--muted-hi);
   }
 
   /* ── 动态 ── */
@@ -287,22 +324,34 @@
     display: flex; justify-content: space-between; align-items: center;
     flex-wrap: wrap; gap: 14px;
     font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
-    text-transform: uppercase; color: var(--muted);
+    text-transform: uppercase; color: var(--muted-hi);
   }
   .foot-in .ok { color: var(--green); }
 
   /* ── 响应式 ── */
   @media (max-width: 1024px) {
+    .hero-top { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 0 40px; }
     .works { grid-template-columns: repeat(3, 1fr); }
     .trip-head { grid-template-columns: 1fr; gap: 24px; }
     .trip-facts { grid-template-columns: repeat(4, auto); justify-content: start; }
   }
   @media (max-width: 900px) {
     .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* 窄屏：图折到标题下方（标题与正文之间） */
+    .hero-top { grid-template-columns: 1fr; gap: 0; }
+    .hero-copy { display: contents; }
+    .hero-copy .kicker { order: 0; }
+    .hero-copy h1 { order: 1; }
+    .hero-figure { order: 2; margin-top: 32px; }
+    .hero-figure img { aspect-ratio: 16/10; object-position: center 46%; }
+    .hero-copy .lead { order: 3; margin-top: 34px; }
+    .hero-copy .hero-link { order: 4; }
+    .hero-copy .cta { order: 5; }
   }
   @media (max-width: 768px) {
     .wrap { padding: 0 24px; }
-    .hero { padding: 84px 0 72px; }
+    /* 只改上下间距，保留 .wrap 的左右内边距（原来简写会把它覆盖成 0） */
+    .hero { padding-top: 84px; padding-bottom: 72px; }
     .stats { grid-template-columns: 1fr 1fr; }
     .stat { padding: 22px 0; }
     .stat:nth-child(3) { border-left: 0; padding-left: 0; }
@@ -315,8 +364,8 @@
     .nav-in { min-height: 64px; }
     nav ul { gap: 0; }
     nav a.lk { padding: 0 9px; font-size: 12.5px; }
-    .brand span { display: none; }
-    h1 { font-size: clamp(38px, 11vw, 48px); }
+    .brand span:not(.dot) { display: none; }
+    h1 { font-size: clamp(30px, 9.4vw, 38px); }
     .lead { font-size: 15.5px; }
     .works { grid-template-columns: 1fr; }
     .work { min-height: 0; }
@@ -329,6 +378,13 @@
     .trip-card .spots { font-size: 11.5px; }
     .photos { gap: 10px; }
     .photos figcaption { font-size: 10px; }
+  }
+
+  @media (max-width: 430px) {
+    .nav-in { flex-wrap: wrap; gap: 0; padding: 10px 20px; min-height: 0; }
+    .brand { min-height: 34px; }
+    nav ul { width: 100%; justify-content: space-between; gap: 0; padding-top: 2px; }
+    nav a.lk { padding: 0 4px; font-size: 12px; min-height: 38px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -358,17 +414,26 @@
 
 <main id="main">
 <header class="hero wrap" id="top">
-  <p class="kicker">Oracle Free Tier · 3 × ARM · Online</p>
-  <h1>把想法，<br />盖成<span class="accent">看得见</span>的东西。</h1>
-  <p class="lead">这里是老祖的个人角落 —— 三台免费 ARM 小机器，跑站点、记旅程、存台账。这个页面本身，也在上面。</p>
-  <a class="hero-link" href="https://deck.205193.xyz/travel/">
-    最近一次出发：乌龙古道 · 八都岕 12km
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-  </a>
+  <div class="hero-top">
+    <div class="hero-copy">
+      <p class="kicker">Oracle Free Tier · 3 × ARM · Online</p>
+      <h1>把想法，<br />盖成<span class="accent">看得见</span>的东西。</h1>
+      <p class="lead">这里是老祖的个人角落 —— 三台免费 ARM 小机器，跑站点、记旅程、存台账。这个页面本身，也在上面。</p>
+      <a class="hero-link" href="https://deck.205193.xyz/travel/">
+        最近一次出发：乌龙古道 · 八都岕 12km
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
 
-  <div class="cta">
-    <a class="btn solid" href="#works">看看作品</a>
-    <a class="btn" href="#contact">联系我</a>
+      <div class="cta">
+        <a class="btn solid" href="#works">看看作品</a>
+        <a class="btn" href="#contact">联系我</a>
+      </div>
+    </div>
+
+    <figure class="hero-figure">
+      <img src="img/wulong-ginkgo.jpg" alt="八都岕十里古银杏长廊的金黄树冠" width="1000" height="666" />
+      <figcaption>八都岕 · 十里古银杏长廊 · 本人实拍</figcaption>
+    </figure>
   </div>
 
   <div class="stats">
@@ -383,6 +448,7 @@
   <div class="wrap body">
     <p class="sec-no"><em>01</em> / About</p>
     <h2>关于这台机器</h2>
+    <p class="idline">无锡 · 徒步 / 国漫</p>
     <p>这个页面跑在<strong>三台 Oracle Cloud 免费 ARM 实例</strong>上：161 负责站点与服务，132 做跳板与备份，12 月 3 日新开的 <strong>a1-arm-4</strong> 加入轮换。合计 4 核 24G，每月成本 0。</p>
     <p>当初为了把它们抢到手写的 7×24 抢机机器人早已功成身退；机器到手之后，页面照旧安安静静地把每一个字递给访客。</p>
     <p>小机器，认真活。<strong>这就是这台服务器的态度。</strong></p>
@@ -402,14 +468,16 @@
         <span class="meta">deck.205193.xyz</span>
       </a>
 
-      <div class="work">
+      <div class="work static">
         <span class="no">NO.02</span>
+        <span class="badge">已退役</span>
         <h3>ARM 抢机机器人</h3>
         <p>7×24 轮询云资源池的自动化脚本，已功成身退。站点现在就跑在这批机器上。</p>
       </div>
 
-      <div class="work">
+      <div class="work static">
         <span class="no">NO.03</span>
+        <span class="badge">本站</span>
         <h3>个人主页</h3>
         <p>你看到的这一页：单文件、零依赖、纯手写，加载约 0.5 秒。</p>
       </div>
@@ -419,7 +487,7 @@
         <span class="no">NO.04</span>
         <h3>旅行路书</h3>
         <p>每次出行的行程、打卡点与花费，手机路上记，回来电脑上翻。</p>
-        <span class="meta">1 趟 · 16 站 · 9 张照片 <span class="lock">· 有口令</span></span>
+        <span class="meta">路线 · 打卡点 · 照片 · 持续更新中 <span class="lock">· 有口令</span></span>
       </a>
 
       <a class="work link" href="https://deck.205193.xyz/anime/">
@@ -479,10 +547,14 @@
             <span class="no">2026-11-21 → 11-22 · 上一趟</span>
             <h3>十字裤 · 黄金谷徒步</h3>
             <p>余姚 · 四明山 —— 金钱松黄金古道、鹁鸪岩水帘洞、仰天湖、界碑头，深秋里最好看的一条环线。</p>
+            <p>从十字裤起终点进金钱松林，第一天翻上 <strong>970 米</strong>的界碑头主脊再下山进城过夜；第二天清晨回四明湖水杉林追雾。两天往返开车约 <strong>620 公里</strong>，徒步约 <strong>5.5 小时</strong>。</p>
+            <p class="spots">打卡点 16 个 —— 十字裤 · 金钱松林 · 鹁鸪岩水帘洞 · 仰天湖 · 6944 基地 · 界碑头 · 四明湖水杉林 · 鹿亭中村 · 梁弄老街 …</p>
           </div>
           <ul class="trip-facts">
             <li><b>11.5 km</b><span>全程</span></li>
-            <li><b>4</b><span>照片</span></li>
+            <li><b>810–970 m</b><span>海拔</span></li>
+            <li><b>16</b><span>打卡点</span></li>
+            <li><b>深秋</b><span>最佳期</span></li>
           </ul>
         </div>
         <div class="photos">
@@ -493,7 +565,7 @@
         </div>
         <div class="trip-foot">
           <span class="meta">打开路书站 → <span class="lock">有口令</span></span>
-          <span class="note">2026-11 · 四明山</span>
+          <span class="note">4 张 · 本人实拍</span>
         </div>
       </a>
     </div>
@@ -505,6 +577,7 @@
     <p class="sec-no"><em>04</em> / Recent</p>
     <h2>最近动态</h2>
     <div class="feed">
+      <div class="feed-row"><time>2026-12-11</time><span>deck 三站（房租 / 追番 / 路书）页面优化。</span></div>
       <div class="feed-row"><time>2026-12-05</time><span>个人主页重设计：深色极客风，单文件零依赖，速度不变。</span></div>
       <div class="feed-row"><time>2026-12-03</time><span>第三台 ARM 开通：a1-arm-4 加入轮换，三台合计 4 核 24G，成本仍是 0。</span></div>
       <div class="feed-row"><time>2026-12-01</time><span>备份体系复核通过：Mac 周日全量、161 周包、132 副本三条线全部对得上。</span></div>
@@ -530,6 +603,13 @@
         <span class="left">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 17.5h.01"/></svg>
           服务器看板 · Server Deck
+        </span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a href="https://github.com/techgrur" rel="me noopener">
+        <span class="left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05.8-.23 1.65-.34 2.5-.34s1.7.11 2.5.34c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.58.69.48A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          GitHub · techgrur
         </span>
         <span class="arr" aria-hidden="true">→</span>
       </a>
