@@ -123,6 +123,22 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .music .mbtn:hover .mx{color:var(--gold)}
 .music .mcap{display:block;margin-top:9px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.02em}
 
+/* 背景音乐开关：浏览器禁止无交互的有声自动播放，首次点击任意处或本按钮即开始 */
+.bgm-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;
+  display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;cursor:pointer;
+  background:rgba(11,13,16,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:999px;color:var(--mute);
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  transition:border-color .2s,color .2s,background .2s}
+.bgm-btn:hover{border-color:var(--gold);color:var(--gold)}
+.bgm-btn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:rgba(201,162,74,.08)}
+.bgm-btn .bi{font-size:11px;line-height:1;display:inline-block;min-width:11px;text-align:center}
+.bgm-btn[aria-pressed="true"] .bi{animation:bgmpulse 1.8s ease-in-out infinite}
+@keyframes bgmpulse{0%,100%{opacity:.5}50%{opacity:1}}
+.bgm-btn.hint{border-color:rgba(201,162,74,.45);color:var(--gold);animation:bgmhint 2.2s ease-in-out 2}
+@keyframes bgmhint{0%,100%{box-shadow:0 0 0 0 rgba(201,162,74,0)}50%{box-shadow:0 0 0 7px rgba(201,162,74,.13)}}
+@media (prefers-reduced-motion:reduce){.bgm-btn[aria-pressed="true"] .bi,.bgm-btn.hint{animation:none}}
+
 /* 徒步 */
 .banner{aspect-ratio:21/9;cursor:zoom-in}
 .banner-fig{margin:0 0 18px}
@@ -456,6 +472,45 @@ footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0));border-top:1px 
     if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
     if(Math.abs(dx)>50)go(dx<0?1:-1);
   });
+})();
+</script>
+
+<!-- 背景音乐：姬神《千年の祈り》。浏览器禁止无交互的有声自动播放，故先尝试自动播放，失败则等首次点击/按键即起 -->
+<audio id="bgm" src="assets/bgm.mp3" loop preload="none"></audio>
+<button id="bgmBtn" class="bgm-btn" type="button" aria-pressed="false" aria-label="播放背景音乐" title="背景音乐 · 姬神《千年の祈り》">
+  <span class="bi" aria-hidden="true">▶</span><span>BGM</span>
+</button>
+<script>
+(function(){
+  var a=document.getElementById('bgm'),b=document.getElementById('bgmBtn');
+  if(!a||!b)return;
+  var ic=b.querySelector('.bi'),KEY='site-bgm';
+  a.volume=0.32;
+  function ui(on){
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.setAttribute('aria-label',on?'关闭背景音乐':'播放背景音乐');
+    ic.textContent=on?'Ⅱ':'▶';
+    if(on)b.classList.remove('hint');
+  }
+  a.addEventListener('play',function(){ui(true);});
+  a.addEventListener('pause',function(){ui(false);});
+  function start(){
+    var p=a.play();
+    if(p&&p.catch)p.catch(function(){b.classList.add('hint');});
+  }
+  b.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(a.paused){try{localStorage.setItem(KEY,'on');}catch(err){}start();}
+    else{try{localStorage.setItem(KEY,'off');}catch(err){}a.pause();}
+  });
+  var off=false;
+  try{off=localStorage.getItem(KEY)==='off';}catch(err){}
+  if(!off){
+    start();
+    ['pointerdown','keydown'].forEach(function(ev){
+      document.addEventListener(ev,function(){if(a.paused)start();},{once:true,passive:true});
+    });
+  }
 })();
 </script>
 </body>
