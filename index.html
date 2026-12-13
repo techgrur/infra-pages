@@ -1,629 +1,398 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#000000" />
-<meta name="description" content="老祖的个人站点 —— 跑在三台 Oracle Cloud 免费 ARM 实例上。" />
-<title>老祖 · 个人站 · LAOZU</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>205193 · 无锡 · 徒步 / 国漫</title>
+<meta name="description" content="个人主页：无锡，徒步与国漫，做过的小东西和走过的路。">
+<meta name="theme-color" content="#0b0f14">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-  :root {
-    --bg: #000000;
-    --surface: #121212;
-    --surface-2: #0a0e27;
-    --ink: #ffffff;
-    --ink-2: #e0e0e0;
-    --muted: #b8b8b8;
-    --muted-hi: #cdcdcd;
-    --line: #1e1e1e;
-    --line-2: #2c2c2c;
-    --green: #6ef2a0;
-    --blue: #7ab8ff;
-    --gold: #e8c87a;
-    --violet: #b79cff;
-    --sans: "Outfit", "Work Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-    --max: 1120px;
-  }
+:root{
+  --bg:#0b0f14; --panel:#111823; --line:#1f2b3a;
+  --fg:#e6edf3; --muted:#9aa4b2; --accent:#00e5a0; --accent-dim:rgba(0,229,160,.14);
+  --gap:8px; --radius:10px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:15px/1.7 var(--mono);min-height:100vh;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-shadow:0 0 8px rgba(0,229,160,.6)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+small,.small{font-size:13px;color:var(--muted);line-height:1.6}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    background: var(--bg);
-    color: var(--ink-2);
-    font-family: var(--sans);
-    line-height: 1.75;
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  a { color: inherit; text-decoration: none; }
-  img { max-width: 100%; display: block; }
-  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+/* 导航 */
+nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:880px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:12px 14px;color:var(--muted);font-size:14px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--fg);text-shadow:none}
+nav a.on{color:var(--accent);border-bottom-color:var(--accent)}
 
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
-  .skip {
-    position: absolute; left: 16px; top: -80px; z-index: 50;
-    background: var(--ink); color: #000; padding: 12px 18px; border-radius: 6px;
-    font-size: 14px; transition: top .2s;
-  }
-  .skip:focus { top: 12px; }
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+section{padding:72px 0 24px;scroll-margin-top:56px}
+h2{font-size:20px;margin-bottom:24px;display:inline-block;border-bottom:2px solid var(--accent);padding-bottom:4px}
+h2::before{content:"# ";color:var(--accent)}
 
-  /* ── 导航 ── */
-  nav {
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(0,0,0,.86);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-in {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 24px; min-height: 72px;
-  }
-  .brand {
-    display: inline-flex; align-items: center; gap: 10px;
-    min-height: 44px; font-family: var(--mono); font-size: 12px;
-    letter-spacing: .22em; color: var(--ink); text-transform: uppercase;
-  }
-  .brand .dot {
-    width: 7px; height: 7px; border-radius: 50%; background: var(--green);
-    box-shadow: 0 0 10px rgba(110,242,160,.55);
-  }
-  .brand span { color: var(--muted); }
-  nav ul { display: flex; align-items: center; gap: 4px; list-style: none; }
-  nav a.lk {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
-    font-size: 13.5px; color: var(--muted); letter-spacing: .04em;
-    border-radius: 6px; transition: color .2s ease, background-color .2s ease;
-  }
-  nav a.lk:hover, nav a.lk:focus-visible { color: var(--ink); background: #121212; }
+/* 首屏终端 */
+.hero{padding:64px 0 24px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-height:190px}
+.term .bar{display:flex;gap:6px;margin-bottom:14px}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#2a3748}
+.cmd{color:var(--accent)}
+.out{color:var(--fg);white-space:pre-line;margin:2px 0 12px}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--accent);vertical-align:text-bottom;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 
-  /* ── 首屏 ── */
-  /* 用长写法，避免把 .wrap 的左右内边距覆盖成 0（原简写导致首屏贴边） */
-  .hero { padding-top: 104px; padding-bottom: 96px; }
-  .hero-top {
-    display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr);
-    gap: 0 60px; align-items: center;
-  }
-  .hero-copy { min-width: 0; }
-  .hero-figure { margin: 0; min-width: 0; }
-  .hero-figure img {
-    width: 100%; height: auto; aspect-ratio: 5/6; object-fit: cover;
-    object-position: center 34%;
-    border: 1px solid var(--line); border-radius: 12px;
-    filter: saturate(.94) brightness(.96);
-  }
-  .hero-figure figcaption {
-    margin-top: 10px; font-family: var(--mono); font-size: 10.5px;
-    letter-spacing: .06em; color: var(--muted-hi);
-  }
-  .kicker {
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: .24em;
-    text-transform: uppercase; color: var(--green);
-  }
-  h1 {
-    margin: 28px 0 0; max-width: 16em;
-    font-size: clamp(40px, 6.4vw, 64px); font-weight: 700;
-    line-height: 1.04; letter-spacing: -.02em; color: var(--ink);
-  }
-  h1 .accent { color: var(--gold); }
-  .lead {
-    margin-top: 30px; max-width: 34em;
-    font-size: 17px; line-height: 1.85; color: var(--ink-2);
-  }
-  .hero-link {
-    display: inline-flex; align-items: center; gap: 8px;
-    min-height: 44px; margin-top: 18px;
-    font-family: var(--mono); font-size: 13px; color: var(--blue);
-    border-bottom: 1px solid rgba(122,184,255,.28);
-    transition: border-color .2s ease, color .2s ease;
-  }
-  .hero-link:hover { border-bottom-color: var(--blue); }
-  .hero-link svg { transition: transform .2s ease; }
-  .hero-link:hover svg { transform: translate(2px, -2px); }
+/* 卡片 */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:calc(var(--gap)*2.5);transition:border-color .2s}
+.card:hover{border-color:var(--accent)}
+.card h3{font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.card dl{display:grid;grid-template-columns:3em 1fr;gap:4px 10px;font-size:14px}
+.card dt{color:var(--accent)}
+.card dd{color:var(--fg)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.badge{font-size:12.5px;color:#cbd3dd;background:#2a3340;border-radius:4px;padding:0 8px;font-weight:400}
+.card.archived{opacity:.92}
+.card.archived h3 .name{color:#cbd3dd}
+.trip p{font-size:14px;color:var(--fg);margin-top:4px}
+.trip .when{display:block;font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+.trip .meta{display:block;margin-top:10px;font-size:12.5px;color:#8fd6b8}
+.trip a{color:#8fd6b8}
 
-  .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    min-height: 48px; padding: 0 26px; border-radius: 8px;
-    border: 1px solid var(--line-2); color: var(--ink); background: transparent;
-    font-size: 14px; letter-spacing: .03em;
-    transition: border-color .22s ease, background-color .22s ease, color .22s ease, transform .22s ease;
-  }
-  .btn:hover { border-color: var(--green); color: var(--green); transform: translateY(-1px); }
-  .btn.solid { background: var(--ink); color: #000; border-color: var(--ink); font-weight: 600; }
-  .btn.solid:hover { background: var(--gold); border-color: var(--gold); color: #000; }
+/* 联系 */
+.contact{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row .k{color:var(--muted);width:4.5em;font-size:14px}
+button{font:inherit;font-size:14px;min-height:40px;padding:0 16px;color:var(--accent);background:var(--accent-dim);border:1px solid var(--accent);border-radius:8px;cursor:pointer}
+button:hover{background:rgba(0,229,160,.24)}
+button.done{color:var(--bg);background:var(--accent)}
+footer{padding:56px 20px 40px;text-align:center}
 
-  /* ── 数据条 ── */
-  .stats {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    margin-top: 80px;
-  }
-  .stat { padding: 26px 0; }
-  .stat + .stat { border-left: 1px solid var(--line); padding-left: 28px; }
-  .stat b {
-    display: block; font-size: 30px; font-weight: 600; letter-spacing: -.02em;
-    color: var(--ink); line-height: 1.1;
-  }
-  .stat span {
-    display: block; margin-top: 6px;
-    font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--muted-hi);
-  }
+/* 滚动浮现（无 JS 时不隐藏） */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
 
-  /* ── 分区 ── */
-  section { padding: 96px 0; border-top: 1px solid var(--line); }
-  .sec-no {
-    font-family: var(--mono); font-size: 11px; letter-spacing: .2em;
-    text-transform: uppercase; color: var(--muted-hi);
-  }
-  .sec-no em { font-style: normal; color: var(--green); }
-  h2 {
-    margin: 14px 0 32px; font-size: clamp(28px, 3.2vw, 40px);
-    font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--ink);
-  }
-  .body p { max-width: 40em; font-size: 16px; color: var(--ink-2); margin-bottom: 18px; }
-  .body p:last-child { margin-bottom: 0; }
-  .body strong { color: var(--ink); font-weight: 600; }
-  .idline {
-    display: inline-flex; align-items: center; gap: 10px;
-    margin: -18px 0 30px; padding: 6px 14px;
-    border: 1px solid var(--line-2); border-radius: 999px;
-    font-family: var(--mono); font-size: 12px; letter-spacing: .1em;
-    color: var(--muted-hi);
-  }
-  .idline::before {
-    content: ""; width: 5px; height: 5px; border-radius: 50%;
-    background: var(--gold);
-  }
-
-  /* ── 作品 ── */
-  .works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .work {
-    position: relative; display: flex; flex-direction: column;
-    min-height: 210px; padding: 26px 24px 24px;
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 10px;
-    transition: border-color .22s ease, background-color .22s ease, transform .22s ease;
-  }
-  .work.link:hover, .work.link:focus-visible {
-    border-color: var(--line-2); background: #151515; transform: translateY(-3px);
-  }
-  .work.static { cursor: default; }
-  .work .badge {
-    position: absolute; top: 20px; right: 20px;
-    padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px;
-    font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
-    line-height: 1.3; text-transform: uppercase; color: var(--muted-hi);
-    background: #0d0d0d; white-space: nowrap;
-  }
-  .work .no {
-    font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
-    color: var(--muted-hi);
-  }
-  .work h3 {
-    margin: 14px 0 10px; font-size: 19px; font-weight: 600;
-    letter-spacing: -.01em; color: var(--ink);
-  }
-  .work p { font-size: 14px; line-height: 1.7; color: var(--muted); }
-  .work .meta {
-    margin-top: auto; padding-top: 18px;
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: var(--blue);
-  }
-  .work .meta .lock { color: var(--gold); }
-  .work.link::after {
-    content: ""; position: absolute; inset: 0; border-radius: 10px;
-  }
-  .work .arrow {
-    position: absolute; top: 22px; right: 22px; color: var(--line-2);
-    transition: color .22s ease, transform .22s ease;
-  }
-  .work:hover .arrow { color: var(--green); transform: translate(2px, -2px); }
-
-  /* ── 旅行 ── */
-  .trips { display: grid; gap: 18px; }
-  .trip-card {
-    display: block; padding: 30px 32px 26px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-    transition: border-color .22s ease, background-color .22s ease;
-  }
-  .trip-card:hover { border-color: var(--line-2); background: #141414; }
-  .trip-head {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto;
-    gap: 36px; align-items: start;
-  }
-  .trip-card .no {
-    font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--violet);
-  }
-  .trip-card h3 {
-    margin: 12px 0 12px; font-size: 24px; color: var(--ink); letter-spacing: -.01em;
-  }
-  .trip-card p { font-size: 14.5px; line-height: 1.8; color: var(--muted); }
-  .trip-card p + p { margin-top: 10px; }
-  .trip-card p strong { color: var(--ink-2); font-weight: 600; }
-  .trip-card .spots {
-    padding-left: 14px; border-left: 1px solid var(--line-2);
-    font-family: var(--mono); font-size: 12.5px; line-height: 1.9;
-  }
-  .trip-facts {
-    display: grid; grid-template-columns: auto auto; gap: 16px 32px;
-    list-style: none; padding-top: 4px;
-  }
-  .trip-facts b {
-    display: block; font-family: var(--mono); font-size: 15px; font-weight: 600;
-    letter-spacing: .01em; color: var(--ink); white-space: nowrap;
-  }
-  .trip-facts span {
-    display: block; margin-top: 4px;
-    font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
-    text-transform: uppercase; color: var(--muted-hi);
-  }
-  .trip-foot {
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 10px 24px;
-    margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line);
-  }
-  .trip-foot .meta { font-family: var(--mono); font-size: 12px; color: var(--blue); }
-  .trip-foot .meta .lock { color: var(--gold); }
-  .trip-foot .note {
-    font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted-hi);
-  }
-  .photos {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
-    margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line);
-  }
-  .photos.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .photos figure { margin: 0; min-width: 0; }
-  .photos img {
-    width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover;
-    border: 1px solid var(--line); border-radius: 8px;
-    filter: saturate(.92) brightness(.94);
-    transition: filter .22s ease, border-color .22s ease;
-  }
-  .photos figure:hover img { filter: none; border-color: var(--line-2); }
-  .photos figcaption {
-    margin-top: 8px; font-family: var(--mono); font-size: 10.5px;
-    letter-spacing: .04em; color: var(--muted-hi);
-  }
-
-  /* ── 动态 ── */
-  .feed { border-top: 1px solid var(--line); }
-  .feed-row {
-    display: grid; grid-template-columns: 118px 1fr; gap: 20px;
-    padding: 18px 0; border-bottom: 1px solid var(--line);
-    transition: background-color .2s ease;
-  }
-  .feed-row:hover { background: rgba(255,255,255,.02); }
-  .feed-row time {
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em;
-    color: var(--green); padding-top: 2px;
-  }
-  .feed-row span { font-size: 15px; color: var(--ink-2); }
-
-  /* ── 联系 ── */
-  .contact { display: grid; gap: 12px; max-width: 640px; }
-  .contact a {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    min-height: 64px; padding: 18px 22px;
-    border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
-    font-size: 15px; color: var(--ink-2);
-    transition: border-color .22s ease, color .22s ease;
-  }
-  .contact a:hover { border-color: var(--blue); color: var(--ink); }
-  .contact .left { display: inline-flex; align-items: center; gap: 12px; }
-  .contact .left svg { color: var(--muted); flex: none; }
-  .contact a:hover .left svg { color: var(--blue); }
-  .contact .arr { color: var(--muted); flex: none; }
-  .contact a:hover .arr { color: var(--blue); }
-
-  footer {
-    border-top: 1px solid var(--line); padding: 36px 0 56px;
-  }
-  .foot-in {
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 14px;
-    font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
-    text-transform: uppercase; color: var(--muted-hi);
-  }
-  .foot-in .ok { color: var(--green); }
-
-  /* ── 响应式 ── */
-  @media (max-width: 1024px) {
-    .hero-top { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 0 40px; }
-    .works { grid-template-columns: repeat(3, 1fr); }
-    .trip-head { grid-template-columns: 1fr; gap: 24px; }
-    .trip-facts { grid-template-columns: repeat(4, auto); justify-content: start; }
-  }
-  @media (max-width: 900px) {
-    .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    /* 窄屏：图折到标题下方（标题与正文之间） */
-    .hero-top { grid-template-columns: 1fr; gap: 0; }
-    .hero-copy { display: contents; }
-    .hero-copy .kicker { order: 0; }
-    .hero-copy h1 { order: 1; }
-    .hero-figure { order: 2; margin-top: 32px; }
-    .hero-figure img { aspect-ratio: 16/10; object-position: center 46%; }
-    .hero-copy .lead { order: 3; margin-top: 34px; }
-    .hero-copy .hero-link { order: 4; }
-    .hero-copy .cta { order: 5; }
-  }
-  @media (max-width: 768px) {
-    .wrap { padding: 0 24px; }
-    /* 只改上下间距，保留 .wrap 的左右内边距（原来简写会把它覆盖成 0） */
-    .hero { padding-top: 84px; padding-bottom: 72px; }
-    .stats { grid-template-columns: 1fr 1fr; }
-    .stat { padding: 22px 0; }
-    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
-    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .works { grid-template-columns: 1fr 1fr; }
-    section { padding: 72px 0; }
-  }
-  @media (max-width: 600px) {
-    .wrap { padding: 0 20px; }
-    .nav-in { min-height: 64px; }
-    nav ul { gap: 0; }
-    nav a.lk { padding: 0 9px; font-size: 12.5px; }
-    .brand span:not(.dot) { display: none; }
-    h1 { font-size: clamp(30px, 9.4vw, 38px); }
-    .lead { font-size: 15.5px; }
-    .works { grid-template-columns: 1fr; }
-    .work { min-height: 0; }
-    .feed-row { grid-template-columns: 1fr; gap: 4px; }
-    .stats { grid-template-columns: 1fr 1fr; }
-    .hero-link { font-size: 12px; }
-    .trip-card { padding: 24px 20px 20px; }
-    .trip-card h3 { font-size: 21px; }
-    .trip-facts { grid-template-columns: 1fr 1fr; gap: 14px 20px; }
-    .trip-card .spots { font-size: 11.5px; }
-    .photos { gap: 10px; }
-    .photos figcaption { font-size: 10px; }
-  }
-
-  @media (max-width: 430px) {
-    .nav-in { flex-wrap: wrap; gap: 0; padding: 10px 20px; min-height: 0; }
-    .brand { min-height: 34px; }
-    nav ul { width: 100%; justify-content: space-between; gap: 0; padding-top: 2px; }
-    nav a.lk { padding: 0 4px; font-size: 12px; min-height: 38px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: .001ms !important;
-      transition-duration: .001ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
+/* 手机单列 */
+@media (max-width:640px){
+  body{font-size:15px}
+  .wrap{padding:0 16px}
+  nav .in{padding:0 12px}
+  section{padding-top:56px}
+  .hero{padding-top:40px}
+  .grid{grid-template-columns:1fr}
+  .term{padding:16px}
+  button,.row a.btn{min-height:44px}
+  .row{align-items:flex-start;flex-direction:column;gap:6px}
+  .row .k{width:auto}
+  h2{font-size:clamp(18px,5vw,20px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .caret{animation:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
+<canvas id="bg" aria-hidden="true"></canvas>
 
-<nav aria-label="主导航">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top"><span class="dot"></span>LAOZU <span>/ 205193</span></a>
-    <ul>
-      <li><a class="lk" href="#about">关于</a></li>
-      <li><a class="lk" href="#works">作品</a></li>
-      <li><a class="lk" href="#travel">旅行</a></li>
-      <li><a class="lk" href="#recent">动态</a></li>
-      <li><a class="lk" href="#contact">联系</a></li>
-    </ul>
+<nav aria-label="页面导航">
+  <div class="in">
+    <a href="#top" data-s="top">首页</a>
+    <a href="#works" data-s="works">作品</a>
+    <a href="#travel" data-s="travel">旅行</a>
+    <a href="#contact" data-s="contact">联系</a>
   </div>
 </nav>
 
-<main id="main">
-<header class="hero wrap" id="top">
-  <div class="hero-top">
-    <div class="hero-copy">
-      <p class="kicker">Oracle Free Tier · 3 × ARM · Online</p>
-      <h1>把想法，<br />盖成<span class="accent">看得见</span>的东西。</h1>
-      <p class="lead">这里是老祖的个人角落 —— 三台免费 ARM 小机器，跑站点、记旅程、存台账。这个页面本身，也在上面。</p>
-      <a class="hero-link" href="https://deck.205193.xyz/travel/">
-        最近一次出发：乌龙古道 · 八都岕 12km
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-      </a>
-
-      <div class="cta">
-        <a class="btn solid" href="#works">看看作品</a>
-        <a class="btn" href="#contact">联系我</a>
-      </div>
+<header id="top" class="hero">
+  <div class="wrap">
+    <div class="term" role="img" aria-label="终端风格自我介绍：无锡 · 徒步 / 国漫">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div id="term"></div>
     </div>
-
-    <figure class="hero-figure">
-      <img src="img/wulong-ginkgo.jpg" alt="八都岕十里古银杏长廊的金黄树冠" width="1000" height="666" />
-      <figcaption>八都岕 · 十里古银杏长廊 · 本人实拍</figcaption>
-    </figure>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><b>3</b><span>ARM 实例</span></div>
-    <div class="stat"><b>4</b><span>vCPU 合计</span></div>
-    <div class="stat"><b>24 GB</b><span>内存合计</span></div>
-    <div class="stat"><b>¥0</b><span>每月成本</span></div>
   </div>
 </header>
 
-<section id="about">
-  <div class="wrap body">
-    <p class="sec-no"><em>01</em> / About</p>
-    <h2>关于这台机器</h2>
-    <p class="idline">无锡 · 徒步 / 国漫</p>
-    <p>这个页面跑在<strong>三台 Oracle Cloud 免费 ARM 实例</strong>上：161 负责站点与服务，132 做跳板与备份，12 月 3 日新开的 <strong>a1-arm-4</strong> 加入轮换。合计 4 核 24G，每月成本 0。</p>
-    <p>当初为了把它们抢到手写的 7×24 抢机机器人早已功成身退；机器到手之后，页面照旧安安静静地把每一个字递给访客。</p>
-    <p>小机器，认真活。<strong>这就是这台服务器的态度。</strong></p>
-  </div>
-</section>
+<main>
+  <section id="works">
+    <div class="wrap">
+      <h2 class="reveal">作品</h2>
+      <div class="grid">
+        <article class="card reveal">
+          <h3><span class="name">服务器看板</span></h3>
+          <dl>
+            <dt>问题</dt><dd>三台机器的状态分散，看 CPU、内存、磁盘和网络得挨个登。</dd>
+            <dt>做法</dt><dd>用一个页面聚合实时指标与历史走势。</dd>
+            <dt>结果</dt><dd>打开就能看全，日常巡检不必逐个连。</dd>
+          </dl>
+          <div class="tags"><span class="tag">监控</span><span class="tag">看板</span><span class="tag"><a href="https://deck.205193.xyz/">deck.205193.xyz</a></span></div>
+        </article>
 
-<section id="works">
-  <div class="wrap">
-    <p class="sec-no"><em>02</em> / Works</p>
-    <h2>正在做的事</h2>
-    <div class="works">
-      <a class="work link" href="https://deck.205193.xyz/">
-        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-        <span class="no">NO.01</span>
-        <h3>服务器看板</h3>
-        <p>三台实例的实时状态：CPU、内存、磁盘与网络走势，一个页面看全。</p>
-        <span class="meta">deck.205193.xyz</span>
-      </a>
+        <article class="card archived reveal">
+          <h3><span class="name">抢机机器人</span><span class="badge">已归档</span></h3>
+          <dl>
+            <dt>问题</dt><dd>免费 ARM 的补货窗口很短，手动刷新容易错过。</dd>
+            <dt>做法</dt><dd>做过一个 7×24 轮询资源池、补货即提醒的小工具。</dd>
+            <dt>结果</dt><dd>机器到位后停止维护并归档，不再更新。</dd>
+          </dl>
+          <div class="tags"><span class="tag">自动化</span><span class="tag">归档</span></div>
+        </article>
 
-      <div class="work static">
-        <span class="no">NO.02</span>
-        <span class="badge">已退役</span>
-        <h3>ARM 抢机机器人</h3>
-        <p>7×24 轮询云资源池的自动化脚本，已功成身退。站点现在就跑在这批机器上。</p>
+        <article class="card reveal">
+          <h3><span class="name">本站主页</span><span class="badge">本站</span></h3>
+          <dl>
+            <dt>问题</dt><dd>想要一个轻量、好维护、不依赖第三方的地方。</dd>
+            <dt>做法</dt><dd>单文件 HTML/CSS/JS，零外部依赖，深色终端风。</dd>
+            <dt>结果</dt><dd>打开快、可离线保存，改一处即全站生效。</dd>
+          </dl>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </article>
+
+        <article class="card reveal">
+          <h3><span class="name">旅行路书</span></h3>
+          <dl>
+            <dt>问题</dt><dd>行程、打卡点和花费散在聊天记录与相册里。</dd>
+            <dt>做法</dt><dd>手机路上记，回来整理成可翻页的路书。</dd>
+            <dt>结果</dt><dd>每次出行的路线、照片与花费都有处可查。</dd>
+          </dl>
+          <div class="tags"><span class="tag">路书</span><span class="tag">照片</span><span class="tag"><a href="https://deck.205193.xyz/travel/">有口令</a></span></div>
+        </article>
+
+        <article class="card reveal">
+          <h3><span class="name">追番笔记</span></h3>
+          <dl>
+            <dt>问题</dt><dd>在看的番和评分，转头就忘。</dd>
+            <dt>做法</dt><dd>顺手记一笔，按季归档。</dd>
+            <dt>结果</dt><dd>想回看时一条条都在。</dd>
+          </dl>
+          <div class="tags"><span class="tag">国漫</span><span class="tag">记录</span><span class="tag"><a href="https://deck.205193.xyz/anime/">有口令</a></span></div>
+        </article>
+
+        <article class="card reveal">
+          <h3><span class="name">房租台账</span></h3>
+          <dl>
+            <dt>问题</dt><dd>收租日期靠脑子记，容易漏。</dd>
+            <dt>做法</dt><dd>台账页记每一期，点标记已收自动顺延下一期。</dd>
+            <dt>结果</dt><dd>到期一眼看清，不用翻本子。</dd>
+          </dl>
+          <div class="tags"><span class="tag">台账</span><span class="tag">自动化</span><span class="tag"><a href="https://deck.205193.xyz/rent/">有口令</a></span></div>
+        </article>
       </div>
+    </div>
+  </section>
 
-      <div class="work static">
-        <span class="no">NO.03</span>
-        <span class="badge">本站</span>
-        <h3>个人主页</h3>
-        <p>你看到的这一页：单文件、零依赖、纯手写，加载约 0.5 秒。</p>
+  <section id="travel">
+    <div class="wrap">
+      <h2 class="reveal">旅行</h2>
+      <div class="grid">
+        <article class="card trip reveal">
+          <span class="when">2026-11-28 · 最新一趟</span>
+          <h3>乌龙古道 · 八都岕</h3>
+          <p>浙江长兴八都岕，从方山龙泉寺起步，全程约 12 公里、17 个打卡点。八都岕就是「十里古银杏长廊」，深秋满山金黄。</p>
+          <small>12 km · 120–557 m · 最佳期 11 月中–12 月上</small>
+          <span class="meta"><a href="https://deck.205193.xyz/travel/">打开路书 · 有口令 →</a></span>
+        </article>
+
+        <article class="card trip reveal">
+          <span class="when">2026-11-21 → 11-22 · 上一趟</span>
+          <h3>十字裤 · 黄金谷</h3>
+          <p>余姚四明山，金钱松黄金古道、鹁鸪岩水帘洞、仰天湖与界碑头。两天往返自驾约 620 公里，徒步约 5.5 小时。</p>
+          <small>11.5 km · 最高点 970 m · 16 个打卡点 · 深秋</small>
+          <span class="meta"><a href="https://deck.205193.xyz/travel/">打开路书 · 有口令 →</a></span>
+        </article>
+
+        <article class="card trip reveal">
+          <span class="when">随时 · 待定</span>
+          <h3>无锡周边 · 山林步道</h3>
+          <p>周末短线，轻装出发，当天往返。</p>
+          <small>适合：临时起意、半日到一日</small>
+        </article>
       </div>
-
-      <a class="work link" href="https://deck.205193.xyz/travel/">
-        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-        <span class="no">NO.04</span>
-        <h3>旅行路书</h3>
-        <p>每次出行的行程、打卡点与花费，手机路上记，回来电脑上翻。</p>
-        <span class="meta">路线 · 打卡点 · 照片 · 持续更新中 <span class="lock">· 有口令</span></span>
-      </a>
-
-      <a class="work link" href="https://deck.205193.xyz/anime/">
-        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-        <span class="no">NO.05</span>
-        <h3>追番笔记</h3>
-        <p>在看的番与评分，顺手记一笔。</p>
-        <span class="meta">deck.205193.xyz/anime/ <span class="lock">· 有口令</span></span>
-      </a>
-
-      <a class="work link" href="https://deck.205193.xyz/rent/">
-        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-        <span class="no">NO.06</span>
-        <h3>房租台账</h3>
-        <p>10 条台账 · 5 处房产 + 4 个车位，点标记已收自动顺延下一期。</p>
-        <span class="meta">deck.205193.xyz/rent/ <span class="lock">· 有口令</span></span>
-      </a>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="travel">
-  <div class="wrap">
-    <p class="sec-no"><em>03</em> / Travel</p>
-    <h2>最近的旅行</h2>
-
-    <div class="trips">
-      <a class="trip-card" href="https://deck.205193.xyz/travel/">
-        <div class="trip-head">
-          <div>
-            <span class="no">2026-11-28 · 最新一趟</span>
-            <h3>乌龙古道 · 八都岕</h3>
-            <p>浙江湖州长兴县小浦镇八都岕，导航到<strong>方山龙泉寺</strong>起步（长兴县小八线）。古道因途中的乌龙禅寺得名，全程徒步约 <strong>12 公里</strong>。</p>
-            <p>八都岕就是「十里古银杏长廊」，全长约 12.5 公里，3 万余株原生野银杏，其中百年以上的老树 2700 多株。相传汉光武帝刘秀曾在此八躲追兵，八都岕由此得名。</p>
-            <p class="spots">打卡点 17 个 —— 方山龙泉寺 · 乌龙古道入口 · 观心亭 · 试剑石 · 打卡石 · 云水亭 · 乌龙寺 …</p>
-          </div>
-          <ul class="trip-facts">
-            <li><b>12 km</b><span>全程</span></li>
-            <li><b>120–557 m</b><span>海拔</span></li>
-            <li><b>17</b><span>打卡点</span></li>
-            <li><b>11 月中–12 月上</b><span>最佳期</span></li>
-          </ul>
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="reveal">联系</h2>
+      <div class="contact reveal">
+        <div class="row">
+          <span class="k">邮箱</span>
+          <a id="mail" href="mailto:205193@qq.com">205193@qq.com</a>
+          <button id="copy" type="button" aria-label="复制邮箱地址">复制邮箱</button>
+          <small id="tip" role="status" aria-live="polite"></small>
         </div>
-        <div class="photos two">
-          <figure><img src="img/wulong-temple.jpg" alt="乌龙禅寺 · 佛字黄墙" loading="lazy" width="1000" height="666" /><figcaption>乌龙禅寺 · 佛字黄墙</figcaption></figure>
-          <figure><img src="img/wulong-ginkgo.jpg" alt="八都岕金色银杏" loading="lazy" width="1000" height="666" /><figcaption>金色银杏 · 蓝天</figcaption></figure>
+        <div class="row">
+          <span class="k">GitHub</span>
+          <a id="gh" href="https://github.com/techgrur" target="_blank" rel="me noopener noreferrer">github.com/techgrur</a>
         </div>
-        <div class="trip-foot">
-          <span class="meta">打开路书站 → <span class="lock">有口令</span></span>
-          <span class="note">2 张 · 本人实拍</span>
-        </div>
-      </a>
-
-      <a class="trip-card" href="https://deck.205193.xyz/travel/">
-        <div class="trip-head">
-          <div>
-            <span class="no">2026-11-21 → 11-22 · 上一趟</span>
-            <h3>十字裤 · 黄金谷徒步</h3>
-            <p>余姚 · 四明山 —— 金钱松黄金古道、鹁鸪岩水帘洞、仰天湖、界碑头，深秋里最好看的一条环线。</p>
-            <p>从十字裤起终点进金钱松林，第一天翻上 <strong>970 米</strong>的界碑头主脊再下山进城过夜；第二天清晨回四明湖水杉林追雾。两天往返开车约 <strong>620 公里</strong>，徒步约 <strong>5.5 小时</strong>。</p>
-            <p class="spots">打卡点 16 个 —— 十字裤 · 金钱松林 · 鹁鸪岩水帘洞 · 仰天湖 · 6944 基地 · 界碑头 · 四明湖水杉林 · 鹿亭中村 · 梁弄老街 …</p>
-          </div>
-          <ul class="trip-facts">
-            <li><b>11.5 km</b><span>全程</span></li>
-            <li><b>970 m</b><span>最高点</span></li>
-            <li><b>16</b><span>打卡点</span></li>
-            <li><b>深秋</b><span>最佳期</span></li>
-          </ul>
-        </div>
-        <div class="photos">
-          <figure><img src="img/p_1794909766696_0_037a7ea9.jpg" alt="金钱松林航拍" loading="lazy" width="600" height="400" /><figcaption>金钱松林 · 航拍</figcaption></figure>
-          <figure><img src="img/p_1794909766696_3_a116ec54.jpg" alt="鹁鸪岩水帘洞" loading="lazy" width="600" height="400" /><figcaption>鹁鸪岩水帘洞</figcaption></figure>
-          <figure><img src="img/p_1794909766696_4_7f42519a.jpg" alt="仰天湖环湖" loading="lazy" width="600" height="400" /><figcaption>仰天湖环湖</figcaption></figure>
-          <figure><img src="img/p_1794909766719_0_efce1553.jpg" alt="四明湖水杉林" loading="lazy" width="600" height="400" /><figcaption>四明湖水杉林</figcaption></figure>
-        </div>
-        <div class="trip-foot">
-          <span class="meta">打开路书站 → <span class="lock">有口令</span></span>
-          <span class="note">4 张 · 本人实拍</span>
-        </div>
-      </a>
+      </div>
     </div>
-  </div>
-</section>
-
-<section id="recent">
-  <div class="wrap">
-    <p class="sec-no"><em>04</em> / Recent</p>
-    <h2>最近动态</h2>
-    <div class="feed">
-      <div class="feed-row"><time>2026-12-11</time><span>deck 三站（房租 / 追番 / 路书）页面优化。</span></div>
-      <div class="feed-row"><time>2026-12-05</time><span>个人主页重设计：深色极客风，单文件零依赖，速度不变。</span></div>
-      <div class="feed-row"><time>2026-12-03</time><span>第三台 ARM 开通：a1-arm-4 加入轮换，三台合计 4 核 24G，成本仍是 0。</span></div>
-      <div class="feed-row"><time>2026-12-01</time><span>备份体系复核通过：Mac 周日全量、161 周包、132 副本三条线全部对得上。</span></div>
-      <div class="feed-row"><time>2026-11-30</time><span>Muse 记忆每日备份全链路跑通：定时打包 → Mac 中转 → 161 留存 3 天。</span></div>
-      <div class="feed-row"><time>2026-11 下旬</time><span>家里 Mac 与单位 Mac 的 WireGuard 打通，两边互访不用再绕。</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <p class="sec-no"><em>05</em> / Contact</p>
-    <h2>找到我</h2>
-    <div class="contact">
-      <a href="mailto:205193@qq.com">
-        <span class="left">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          邮箱 · 205193@qq.com
-        </span>
-        <span class="arr" aria-hidden="true">→</span>
-      </a>
-      <a href="https://deck.205193.xyz/">
-        <span class="left">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 17.5h.01"/></svg>
-          服务器看板 · Server Deck
-        </span>
-        <span class="arr" aria-hidden="true">→</span>
-      </a>
-      <a href="https://github.com/techgrur" rel="me noopener">
-        <span class="left">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05.8-.23 1.65-.34 2.5-.34s1.7.11 2.5.34c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.58.69.48A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
-          GitHub · techgrur
-        </span>
-        <span class="arr" aria-hidden="true">→</span>
-      </a>
-    </div>
-  </div>
-</section>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap foot-in">
-    <span>© 2026 LAOZU · Built on Oracle Free Tier</span>
-    <span class="ok">Uptime is an attitude</span>
-  </div>
+  <small>© 2026 · 无锡 · 单文件手写，无追踪脚本</small>
 </footer>
 
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 邮箱 ---------- */
+  var mailEl = document.getElementById('mail');
+  var addr = mailEl.textContent.trim();
+
+  var btn = document.getElementById('copy'), tip = document.getElementById('tip'), timer;
+  function flash(ok){
+    btn.classList.toggle('done', ok);
+    btn.textContent = ok ? '已复制' : '复制邮箱';
+    tip.textContent = ok ? '' : '复制失败，请长按或手动选择邮箱';
+    clearTimeout(timer);
+    timer = setTimeout(function(){ btn.classList.remove('done'); btn.textContent = '复制邮箱'; tip.textContent=''; }, 1500);
+  }
+  function fallbackCopy(){
+    var ta = document.createElement('textarea');
+    ta.value = addr; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+    flash(ok);
+  }
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(addr).then(function(){ flash(true); }, fallbackCopy);
+    } else { fallbackCopy(); }
+  });
+
+  /* ---------- 终端打字机 ---------- */
+  var term = document.getElementById('term');
+  var steps = [
+    {cmd:'$ whoami', out:'无锡 · 徒步 / 国漫'},
+    {cmd:'$ cat about.txt', out:'周末交给山路，晚上交给国漫。\n这个页面跑在三台免费的 ARM 小机器上。\n这里收着一些做过的小东西和走过的路。'}
+  ];
+  var caret = document.createElement('span'); caret.className = 'caret';
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function mk(cls){ var d = document.createElement('div'); d.className = cls; term.appendChild(d); return d; }
+  async function typeInto(el, text){
+    for (var i = 0; i < text.length; i++){
+      el.textContent += text[i];
+      await sleep(text[i] === ' ' ? 30 : 55);
+    }
+  }
+  async function playTerm(){
+    for (var s = 0; s < steps.length; s++){
+      var c = mk('cmd'); c.appendChild(caret);
+      var holder = document.createElement('span'); c.insertBefore(holder, caret);
+      await typeInto(holder, steps[s].cmd);
+      await sleep(250);
+      var o = mk('out'); o.textContent = steps[s].out;
+      term.appendChild(caret);
+      await sleep(350);
+    }
+  }
+  function showTermStatic(){
+    steps.forEach(function(s){
+      mk('cmd').textContent = s.cmd;
+      mk('out').textContent = s.out;
+    });
+    term.appendChild(caret);
+  }
+  if (reduce) showTermStatic(); else playTerm();
+
+  /* ---------- canvas 点阵背景 ---------- */
+  var cv = document.getElementById('bg'), cx = cv.getContext('2d');
+  var W = 0, H = 0, dots = [], last = 0, raf = 0;
+  function resize(){
+    var r = window.devicePixelRatio || 1;
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * r; cv.height = H * r;
+    cx.setTransform(r,0,0,r,0,0);
+    var n = Math.min(90, Math.floor(W * H / 16000));
+    dots = [];
+    for (var i = 0; i < n; i++){
+      dots.push({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.25, vy:(Math.random()-.5)*.25});
+    }
+    draw();
+  }
+  function step(){
+    for (var i = 0; i < dots.length; i++){
+      var d = dots[i];
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > W) d.vx *= -1;
+      if (d.y < 0 || d.y > H) d.vy *= -1;
+    }
+  }
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    for (var i = 0; i < dots.length; i++){
+      var a = dots[i];
+      cx.fillStyle = 'rgba(0,229,160,.45)';
+      cx.beginPath(); cx.arc(a.x, a.y, 1.4, 0, 6.2832); cx.fill();
+      for (var j = i + 1; j < dots.length; j++){
+        var b = dots[j], dx = a.x - b.x, dy = a.y - b.y, dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 110){
+          cx.strokeStyle = 'rgba(0,229,160,' + (0.16 * (1 - dist/110)).toFixed(3) + ')';
+          cx.lineWidth = 1;
+          cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+        }
+      }
+    }
+  }
+  function tick(t){
+    if (t - last >= 33){ last = t; step(); draw(); }
+    raf = requestAnimationFrame(tick);
+  }
+  function start(){ if (!raf && !reduce) raf = requestAnimationFrame(tick); }
+  function stop(){ if (raf){ cancelAnimationFrame(raf); raf = 0; } }
+  var rt;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(resize, 150); });
+  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+  resize(); start();
+
+  /* ---------- 滚动浮现 + 导航高亮 ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)){
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12});
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  var links = document.querySelectorAll('nav a[data-s]');
+  function setOn(id){
+    links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-s') === id); });
+  }
+  setOn('top');
+  if ('IntersectionObserver' in window){
+    var so = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        if (window.scrollY < 80 && e.target.id !== 'top') return;
+        setOn(e.target.id);
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    ['top','works','travel','contact'].forEach(function(id){
+      var el = document.getElementById(id); if (el) so.observe(el);
+    });
+    window.addEventListener('scroll', function(){
+      if (window.scrollY < 80) setOn('top');
+    }, {passive:true});
+  }
+})();
+</script>
 </body>
 </html>
