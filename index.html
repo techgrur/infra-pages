@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0d10'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' fill='%23c9a24a' text-anchor='middle'%3E20%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#0b0d10; --bg2:#12151a; --line:#232830; --text:#e6e8eb; --mute:#9aa3ad; --dim:#6b7480;
+  --bg:#0b0d10; --bg2:#12151a; --line:#232830; --text:#e6e8eb; --mute:#9aa3ad; --dim:#7c8390;
   --gold:#c9a24a;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
@@ -83,6 +83,19 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .card dd{color:var(--mute)}
 .card a.lk{color:var(--text);border-bottom:1px solid var(--line)}
 .card a.lk:hover{color:var(--gold);border-color:var(--gold)}
+
+/* 子站入口：一排克制的小链接，需口令的标一句 */
+.ports{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.ports .tag{margin-right:2px}
+.ports a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-family:var(--mono);font-size:12px;
+  color:var(--mute);background:var(--bg2);border:1px solid var(--line);transition:color .2s,border-color .2s}
+.ports a:hover{color:var(--gold);border-color:rgba(201,162,74,.5)}
+.ports a small{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.plk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:var(--mono);font-size:12px;
+  color:var(--mute);border-bottom:1px solid var(--line)}
+.plk:hover{color:var(--gold);border-color:var(--gold)}
+.plk small{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.trip-more{margin-top:12px}
 
 /* 国漫 */
 .anime p{color:var(--mute);margin-bottom:16px;max-width:34em}
@@ -235,6 +248,11 @@ footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0));border-top:1px 
         </div>
       </article>
     </div>
+    <div class="ports rv">
+      <span class="tag"><b>//</b> 入口</span>
+      <a href="https://deck.205193.xyz/" target="_blank" rel="noopener noreferrer">服务器看板</a>
+      <a href="https://deck.205193.xyz/rent/" target="_blank" rel="noopener noreferrer">房租台账 <small>有口令</small></a>
+    </div>
   </div>
 </section>
 
@@ -246,6 +264,9 @@ footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0));border-top:1px 
       <p>喜欢国漫里的山水与江湖气，也愿意看它们一点点变好。</p>
       <p class="quote">追得不多。遇到好的画面和配乐，会记很久。</p>
       <div class="kw"><span>东方美学</span><span>画面</span><span>配乐</span><span>江湖气</span></div>
+    </div>
+    <div class="ports rv">
+      <a href="https://deck.205193.xyz/anime/" target="_blank" rel="noopener noreferrer">追番笔记 <small>有口令</small></a>
     </div>
   </div>
 </section>
@@ -272,6 +293,7 @@ footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0));border-top:1px 
           <li><strong>十字裤 · 黄金谷</strong><small>约 11.5 km · 最高点 970 m · 两天往返</small></li>
           <li><strong>无锡周边 · 山林步道</strong><small>周末短线，轻装当天回</small></li>
         </ul>
+        <p class="trip-more"><a class="plk" href="https://deck.205193.xyz/travel/" target="_blank" rel="noopener noreferrer">行程、打卡点与照片都在路书里 ↗ <small>有口令</small></a></p>
       </div>
       <figure>
         <div class="photo" data-lb data-cap="山寺 · 云雾" data-r="3/4" tabindex="0" role="button" aria-label="查看大图：山寺云雾">
