@@ -111,6 +111,11 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .kw{display:flex;flex-wrap:wrap;gap:8px}
 .kw span{font-family:var(--mono);font-size:12px;color:var(--mute);border:1px solid var(--line);padding:3px 10px}
 
+/* 国漫配乐：网易云官方外链播放器（iframe 跨域，皮肤由网易云控制，这里只做外框与限宽） */
+.music{margin-top:22px;max-width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:12px 12px 10px}
+.music iframe{display:block;width:100%;max-width:100%;height:66px;border:1px solid var(--line);border-radius:4px;background:#0f1216}
+.music .mcap{display:block;margin-top:9px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.02em}
+
 /* 徒步 */
 .banner{aspect-ratio:21/9;cursor:zoom-in}
 .banner-fig{margin:0 0 18px}
@@ -273,6 +278,11 @@ footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0));border-top:1px 
         <p>喜欢国漫里的山水与江湖气，也愿意看它们一点点变好。</p>
         <p class="quote">追得不多。遇到好的画面和配乐，会记很久。</p>
         <div class="kw"><span>东方美学</span><span>画面</span><span>配乐</span><span>江湖气</span></div>
+        <!-- 配乐：只用网易云官方外链播放器，auto=0 不自动播放，点播放才出声；站内不存任何音频文件 -->
+        <div class="music">
+          <iframe src="https://music.163.com/outchain/player?type=2&id=25917067&auto=0&height=66" width="100%" height="66" frameborder="no" marginwidth="0" marginheight="0" loading="lazy" title="网易云音乐外链播放器：姬神《千年の祈り》"></iframe>
+          <span class="mcap">姬神《千年の祈り》· 网易云外链</span>
+        </div>
       </div>
       <figure class="anime-fig rv">
         <!-- 《万妖图录传》第十五季官方海报：裁去顶部预约量宣传与底部上线日期/推广文案，只留人物与剧名 -->
