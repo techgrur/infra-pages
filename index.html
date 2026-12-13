@@ -1,397 +1,399 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>205193 · 无锡 · 徒步 / 国漫</title>
-<meta name="description" content="个人主页：无锡，徒步与国漫，做过的小东西和走过的路。">
-<meta name="theme-color" content="#0b0f14">
-<script>document.documentElement.classList.add('js');</script>
+<meta name="description" content="无锡 · 徒步 / 国漫。一些小作品，和一些走过的路。">
+<meta name="theme-color" content="#0b0d10">
+<link rel="preload" as="image" href="assets/hero-ginkgo.webp" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0d10'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' fill='%23c9a24a' text-anchor='middle'%3E20%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#0b0f14; --panel:#111823; --line:#1f2b3a;
-  --fg:#e6edf3; --muted:#9aa4b2; --accent:#00e5a0; --accent-dim:rgba(0,229,160,.14);
-  --gap:8px; --radius:10px;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace;
+  --bg:#0b0d10; --bg2:#12151a; --line:#232830; --text:#e6e8eb; --mute:#9aa3ad; --dim:#6b7480;
+  --gold:#c9a24a;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  /* 统一影调：所有实拍共用 */
+  --tone:saturate(.82) contrast(1.05) brightness(.9);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--fg);font:15px/1.7 var(--mono);min-height:100vh;overflow-x:hidden}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-header,main,footer{position:relative;z-index:1}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-shadow:0 0 8px rgba(0,229,160,.6)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-small,.small{font-size:13px;color:var(--muted);line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7;font-size:16px;
+  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:48px 48px;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--dim)}
+.tag b{color:var(--gold);font-weight:400}
 
 /* 导航 */
-nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .in{max-width:880px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav .in::-webkit-scrollbar{display:none}
-nav a{flex:none;padding:12px 14px;color:var(--muted);font-size:14px;border-bottom:2px solid transparent}
-nav a:hover{color:var(--fg);text-shadow:none}
-nav a.on{color:var(--accent);border-bottom-color:var(--accent)}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(11,13,16,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+nav .brand{font-family:var(--mono);font-size:14px;color:var(--text)}
+nav ul{display:flex;gap:4px;list-style:none;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav li a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-family:var(--mono);font-size:12px;color:var(--mute);border-bottom:1px solid transparent;white-space:nowrap}
+nav li a:hover{color:var(--text)}
+nav li a.on{color:var(--gold);border-bottom-color:var(--gold)}
 
-.wrap{max-width:880px;margin:0 auto;padding:0 20px}
-section{padding:72px 0 24px;scroll-margin-top:56px}
-h2{font-size:20px;margin-bottom:24px;display:inline-block;border-bottom:2px solid var(--accent);padding-bottom:4px}
-h2::before{content:"# ";color:var(--accent)}
+/* 照片通用：统一影调 + 暗角 */
+.photo{position:relative;overflow:hidden;background:#15181d;border:1px solid var(--line)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;filter:var(--tone)}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.38) 100%)}
+.corner{position:absolute;width:14px;height:14px;border-color:rgba(201,162,74,.55);border-style:solid;z-index:2;pointer-events:none}
+.c1{top:8px;left:8px;border-width:1px 0 0 1px}.c2{top:8px;right:8px;border-width:1px 1px 0 0}
+.c3{bottom:8px;left:8px;border-width:0 0 1px 1px}.c4{bottom:8px;right:8px;border-width:0 1px 1px 0}
 
-/* 首屏终端 */
-.hero{padding:64px 0 24px}
-.term{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-height:190px}
-.term .bar{display:flex;gap:6px;margin-bottom:14px}
-.term .bar i{width:10px;height:10px;border-radius:50%;background:#2a3748}
-.cmd{color:var(--accent)}
-.out{color:var(--fg);white-space:pre-line;margin:2px 0 12px}
-.caret{display:inline-block;width:8px;height:1.1em;background:var(--accent);vertical-align:text-bottom;margin-left:2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
+/* 首屏 */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px 0 64px;overflow:hidden}
+.hero .wrap{position:relative;width:100%}
+.hero-text{max-width:560px;position:relative;z-index:2}
+.hero h1{font-size:clamp(40px,7vw,68px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:14px 0 16px;font-family:var(--mono)}
+.hero .id{font-family:var(--mono);font-size:15px;color:var(--gold);margin-bottom:22px}
+.hero p.lead{color:var(--mute);max-width:30em}
+.hero .go{display:inline-flex;align-items:center;min-height:44px;margin-top:26px;font-family:var(--mono);font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+.hero .go:hover{color:var(--gold);border-color:var(--gold)}
+/* 银杏局部：桌面 28% 宽（≤300px）×4:5 ≈ 首屏 17%，≤30% */
+.hero-wall{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:28%;max-width:300px;aspect-ratio:4/5;z-index:1;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 42%);mask-image:linear-gradient(to right,transparent 0,#000 42%)}
+.hero-wall img{object-position:center 58%}
+/* 深色渐变遮罩 */
+.hero-wall .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(11,13,16,.92) 0%,rgba(11,13,16,.28) 46%,rgba(11,13,16,.12) 70%,rgba(11,13,16,.4) 100%)}
 
-/* 卡片 */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:calc(var(--gap)*2.5);transition:border-color .2s}
-.card:hover{border-color:var(--accent)}
-.card h3{font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.card dl{display:grid;grid-template-columns:3em 1fr;gap:4px 10px;font-size:14px}
-.card dt{color:var(--accent)}
-.card dd{color:var(--fg)}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.tag{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
-.badge{font-size:12.5px;color:#cbd3dd;background:#2a3340;border-radius:4px;padding:0 8px;font-weight:400}
-.card.archived{opacity:.92}
-.card.archived h3 .name{color:#cbd3dd}
-.trip p{font-size:14px;color:var(--fg);margin-top:4px}
-.trip .when{display:block;font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
-.trip .meta{display:block;margin-top:10px;font-size:12.5px;color:#8fd6b8}
-.trip a{color:#8fd6b8}
+/* 区块 */
+section{padding:88px 0;border-top:1px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:34px}
+.sec-h h2{font-size:26px;font-weight:600}
+.sec-h .tag{margin-left:auto}
+
+/* 作品 */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--bg2);border:1px solid var(--line);padding:24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(201,162,74,.5);transform:translateY(-2px)}
+.card h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:11px;padding:1px 8px;border:1px solid var(--line);color:var(--mute);font-weight:400}
+.badge.own{color:var(--gold);border-color:rgba(201,162,74,.5)}
+.card dl{display:grid;grid-template-columns:3.2em 1fr;gap:6px 10px;font-size:14px}
+.card dt{font-family:var(--mono);font-size:12px;color:var(--dim);padding-top:3px}
+.card dd{color:var(--mute)}
+.card a.lk{color:var(--text);border-bottom:1px solid var(--line)}
+.card a.lk:hover{color:var(--gold);border-color:var(--gold)}
+
+/* 国漫 */
+.anime p{color:var(--mute);margin-bottom:16px;max-width:34em}
+.anime p:last-of-type{margin-bottom:20px}
+.anime .quote{color:var(--text);border-left:1px solid rgba(201,162,74,.5);padding-left:16px;max-width:30em}
+.kw{display:flex;flex-wrap:wrap;gap:8px}
+.kw span{font-family:var(--mono);font-size:12px;color:var(--mute);border:1px solid var(--line);padding:3px 10px}
+
+/* 徒步 */
+.banner{aspect-ratio:21/9;cursor:zoom-in}
+.banner-fig{margin:0 0 18px}
+.duo{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start}
+.duo .hike-copy p{color:var(--mute);margin-bottom:18px;max-width:32em}
+.trips{list-style:none;border-top:1px solid var(--line)}
+.trips li{border-bottom:1px solid var(--line);padding:13px 0}
+.trips strong{display:block;font-size:15px;font-weight:600}
+.trips small{display:block;font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:3px}
+.duo .photo{aspect-ratio:3/4;cursor:zoom-in}
+.duo .photo img{object-position:center 38%}
+figcaption{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px 12px 9px;font-family:var(--mono);font-size:11px;color:#d6d9dd;
+  background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}
+figure{margin:0}
+.photo:hover{border-color:rgba(201,162,74,.5)}
+.photo:focus-visible,figure:focus-visible,.copy:focus-visible,.lb button:focus-visible,nav a:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 
 /* 联系 */
-.contact{display:flex;flex-direction:column;gap:14px}
-.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.row .k{color:var(--muted);width:4.5em;font-size:14px}
-button{font:inherit;font-size:14px;min-height:40px;padding:0 16px;color:var(--accent);background:var(--accent-dim);border:1px solid var(--accent);border-radius:8px;cursor:pointer}
-button:hover{background:rgba(0,229,160,.24)}
-button.done{color:var(--bg);background:var(--accent)}
-footer{padding:56px 20px 40px;text-align:center}
+.contact p{color:var(--mute);margin-bottom:22px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mail code{font-family:var(--mono);font-size:16px;color:var(--text);padding:10px 14px;border:1px solid var(--line);background:var(--bg2);user-select:all}
+.copy{min-height:44px;min-width:44px;padding:0 18px;font-family:var(--mono);font-size:13px;color:var(--gold);background:transparent;
+  border:1px solid rgba(201,162,74,.5);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.copy:hover{border-color:var(--gold)}
+.copy.ok{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.hint{font-family:var(--mono);font-size:12px;color:var(--gold);min-height:1.5em;margin-top:12px}
+.gh{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:14px;color:var(--mute)}
+.gh:hover{color:var(--gold)}
+footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0));border-top:1px solid var(--line);color:var(--dim);font-family:var(--mono);font-size:12px}
 
-/* 滚动浮现（无 JS 时不隐藏） */
-.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.js .reveal.in{opacity:1;transform:none}
+/* 入场（一次） */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .3s ease,transform .3s ease}
+.rv.in{opacity:1;transform:none}
 
-/* 手机单列 */
+/* 灯箱 */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,6,8,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:56px 16px 24px}
+.lb.open{display:flex}
+.lb-stage{position:relative;width:min(92vw,960px);max-height:72vh;aspect-ratio:var(--r,3/2);touch-action:pan-y}
+.lb-stage .photo{width:100%;height:100%;cursor:default}
+.lb-cap{margin-top:14px;font-family:var(--mono);font-size:13px;color:var(--mute);text-align:center}
+.lb-cap b{color:var(--gold);font-weight:400;margin-right:10px}
+.lb button{position:absolute;background:rgba(18,21,26,.9);color:var(--text);border:1px solid var(--line);width:44px;height:44px;font-family:var(--mono);font-size:18px;cursor:pointer}
+.lb button:hover{color:var(--gold);border-color:var(--gold)}
+.lb .x{top:calc(8px + env(safe-area-inset-top,0));right:12px}
+.lb .pv{left:12px;top:50%;transform:translateY(-50%)}
+.lb .nx{right:12px;top:50%;transform:translateY(-50%)}
+
+/* 窄屏：先收窄双列 */
+@media (max-width:820px){
+  .duo{grid-template-columns:1fr;gap:18px}
+  .duo .photo{aspect-ratio:16/10}
+  .duo .photo img{object-position:center 30%}
+}
+/* 手机：单列 */
 @media (max-width:640px){
-  body{font-size:15px}
-  .wrap{padding:0 16px}
-  nav .in{padding:0 12px}
-  section{padding-top:56px}
-  .hero{padding-top:40px}
-  .grid{grid-template-columns:1fr}
-  .term{padding:16px}
-  button,.row a.btn{min-height:44px}
-  .row{align-items:flex-start;flex-direction:column;gap:6px}
-  .row .k{width:auto}
-  h2{font-size:clamp(18px,5vw,20px)}
+  .wrap{padding:0 18px}
+  nav .brand{display:none}
+  nav ul{width:100%;justify-content:space-between}
+  .hero{display:block;min-height:auto;padding:84px 0 40px}
+  .hero-wall{position:relative;right:auto;top:auto;transform:none;width:100%;max-width:none;aspect-ratio:16/7;margin-top:34px;
+    -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+  .hero-wall img{object-position:center 46%}
+  .hero-wall .scrim{background:linear-gradient(180deg,rgba(11,13,16,.55) 0%,rgba(11,13,16,.12) 40%,rgba(11,13,16,.5) 100%)}
+  section{padding:60px 0}
+  .cards{grid-template-columns:1fr}
+  .banner{aspect-ratio:16/9}
+  .sec-h .tag{display:none}
+  .lb .pv{left:6px}.lb .nx{right:6px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .caret{animation:none}
-  .js .reveal{opacity:1;transform:none;transition:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .card{transition:none}
 }
 </style>
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
 
 <nav aria-label="页面导航">
-  <div class="in">
-    <a href="#top" data-s="top">首页</a>
-    <a href="#works" data-s="works">作品</a>
-    <a href="#travel" data-s="travel">旅行</a>
-    <a href="#contact" data-s="contact">联系</a>
+  <div class="wrap">
+    <a class="brand" href="#top">205193</a>
+    <ul>
+      <li><a href="#works">作品</a></li>
+      <li><a href="#anime">国漫</a></li>
+      <li><a href="#hike">徒步</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
   </div>
 </nav>
 
-<header id="top" class="hero">
+<!-- 首屏 -->
+<header class="hero" id="top">
   <div class="wrap">
-    <div class="term" role="img" aria-label="终端风格自我介绍：无锡 · 徒步 / 国漫">
-      <div class="bar"><i></i><i></i><i></i></div>
-      <div id="term"></div>
+    <div class="hero-text">
+      <div class="tag"><b>//</b> 个人站</div>
+      <h1>205193</h1>
+      <div class="id">无锡 · 徒步 / 国漫</div>
+      <p class="lead">做点小东西，走些远路，看些好作品。</p>
+      <a class="go" href="#works">↓ 往下看</a>
+    </div>
+    <!-- 银杏局部 · 4:5 · 桌面约占首屏 17%（≤30%），手机 16:7 横条 -->
+    <div class="hero-wall photo">
+      <img src="assets/hero-ginkgo.webp" width="880" height="1100"
+           alt="秋日山寺：垂檐与金黄的银杏、橙红的枫叶各在一侧，天是晴蓝的" fetchpriority="high" decoding="async">
+      <span class="scrim" aria-hidden="true"></span>
+      <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
     </div>
   </div>
 </header>
 
 <main>
-  <section id="works">
-    <div class="wrap">
-      <h2 class="reveal">作品</h2>
-      <div class="grid">
-        <article class="card reveal">
-          <h3><span class="name">服务器看板</span></h3>
-          <dl>
-            <dt>问题</dt><dd>三台机器的状态分散，看 CPU、内存、磁盘和网络得挨个登。</dd>
-            <dt>做法</dt><dd>用一个页面聚合实时指标与历史走势。</dd>
-            <dt>结果</dt><dd>打开就能看全，日常巡检不必逐个连。</dd>
-          </dl>
-          <div class="tags"><span class="tag">监控</span><span class="tag">看板</span><span class="tag"><a href="https://deck.205193.xyz/">deck.205193.xyz</a></span></div>
-        </article>
-
-        <article class="card archived reveal">
-          <h3><span class="name">抢机机器人</span><span class="badge">已归档</span></h3>
-          <dl>
-            <dt>问题</dt><dd>免费 ARM 的补货窗口很短，手动刷新容易错过。</dd>
-            <dt>做法</dt><dd>做过一个 7×24 轮询资源池、补货即提醒的小工具。</dd>
-            <dt>结果</dt><dd>机器到位后停止维护并归档，不再更新。</dd>
-          </dl>
-          <div class="tags"><span class="tag">自动化</span><span class="tag">归档</span></div>
-        </article>
-
-        <article class="card reveal">
-          <h3><span class="name">本站主页</span><span class="badge">本站</span></h3>
-          <dl>
-            <dt>问题</dt><dd>想要一个轻量、好维护、不依赖第三方的地方。</dd>
-            <dt>做法</dt><dd>单文件 HTML/CSS/JS，零外部依赖，深色终端风。</dd>
-            <dt>结果</dt><dd>打开快、可离线保存，改一处即全站生效。</dd>
-          </dl>
-          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-        </article>
-
-        <article class="card reveal">
-          <h3><span class="name">旅行路书</span></h3>
-          <dl>
-            <dt>问题</dt><dd>行程、打卡点和花费散在聊天记录与相册里。</dd>
-            <dt>做法</dt><dd>手机路上记，回来整理成可翻页的路书。</dd>
-            <dt>结果</dt><dd>每次出行的路线、照片与花费都有处可查。</dd>
-          </dl>
-          <div class="tags"><span class="tag">路书</span><span class="tag">照片</span><span class="tag"><a href="https://deck.205193.xyz/travel/">有口令</a></span></div>
-        </article>
-
-        <article class="card reveal">
-          <h3><span class="name">追番笔记</span></h3>
-          <dl>
-            <dt>问题</dt><dd>在看的番和评分，转头就忘。</dd>
-            <dt>做法</dt><dd>顺手记一笔，按季归档。</dd>
-            <dt>结果</dt><dd>想回看时一条条都在。</dd>
-          </dl>
-          <div class="tags"><span class="tag">国漫</span><span class="tag">记录</span><span class="tag"><a href="https://deck.205193.xyz/anime/">有口令</a></span></div>
-        </article>
-
-        <article class="card reveal">
-          <h3><span class="name">房租台账</span></h3>
-          <dl>
-            <dt>问题</dt><dd>收租日期靠脑子记，容易漏。</dd>
-            <dt>做法</dt><dd>台账页记每一期，点标记已收自动顺延下一期。</dd>
-            <dt>结果</dt><dd>到期一眼看清，不用翻本子。</dd>
-          </dl>
-          <div class="tags"><span class="tag">台账</span><span class="tag">自动化</span><span class="tag"><a href="https://deck.205193.xyz/rent/">有口令</a></span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="travel">
-    <div class="wrap">
-      <h2 class="reveal">旅行</h2>
-      <div class="grid">
-        <article class="card trip reveal">
-          <span class="when">2026-11-28 · 最新一趟</span>
-          <h3>乌龙古道 · 八都岕</h3>
-          <p>浙江长兴八都岕，从方山龙泉寺起步，全程约 12 公里、17 个打卡点。八都岕就是「十里古银杏长廊」，深秋满山金黄。</p>
-          <small>12 km · 120–557 m · 最佳期 11 月中–12 月上</small>
-          <span class="meta"><a href="https://deck.205193.xyz/travel/">打开路书 · 有口令 →</a></span>
-        </article>
-
-        <article class="card trip reveal">
-          <span class="when">2026-11-21 → 11-22 · 上一趟</span>
-          <h3>十字裤 · 黄金谷</h3>
-          <p>余姚四明山，金钱松黄金古道、鹁鸪岩水帘洞、仰天湖与界碑头。两天往返自驾约 620 公里，徒步约 5.5 小时。</p>
-          <small>11.5 km · 最高点 970 m · 16 个打卡点 · 深秋</small>
-          <span class="meta"><a href="https://deck.205193.xyz/travel/">打开路书 · 有口令 →</a></span>
-        </article>
-
-        <article class="card trip reveal">
-          <span class="when">随时 · 待定</span>
-          <h3>无锡周边 · 山林步道</h3>
-          <p>周末短线，轻装出发，当天往返。</p>
-          <small>适合：临时起意、半日到一日</small>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap">
-      <h2 class="reveal">联系</h2>
-      <div class="contact reveal">
-        <div class="row">
-          <span class="k">邮箱</span>
-          <a id="mail" href="mailto:205193@qq.com">205193@qq.com</a>
-          <button id="copy" type="button" aria-label="复制邮箱地址">复制邮箱</button>
-          <small id="tip" role="status" aria-live="polite"></small>
+<!-- 作品 -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-h rv"><h2>作品</h2><span class="tag"><b>//</b> 01</span></div>
+    <div class="cards">
+      <article class="card rv">
+        <h3>个人网站 <span class="badge own">本站</span></h3>
+        <dl>
+          <dt>做什么</dt><dd>本站，记录做过的小东西和走过的路。</dd>
+          <dt>技术</dt><dd>纯 HTML / CSS / JS，无外部依赖。</dd>
+          <dt>状态</dt><dd>持续调整中。</dd>
+        </dl>
+      </article>
+      <article class="card rv">
+        <h3>抢机机器人 <span class="badge">已归档</span></h3>
+        <dl>
+          <dt>做什么</dt><dd>盯免费 ARM 的补货窗口，补货即提醒，免得反复手动刷新。</dd>
+          <dt>技术</dt><dd>定时轮询资源池，命中就推送到手机。</dd>
+          <dt>状态</dt><dd>已归档，不再维护。</dd>
+        </dl>
+      </article>
+      <article class="card rv">
+        <h3>旅行路书</h3>
+        <dl>
+          <dt>做什么</dt><dd>把行程、打卡点和花费整理成能翻页的路书。</dd>
+          <dt>技术</dt><dd>静态页，口令访问；路线与照片随行程更新。</dd>
+          <dt>状态</dt><dd>一直在用。</dd>
+        </dl>
+        <div class="kw" style="margin-top:16px">
+          <span><a class="lk" href="https://deck.205193.xyz/travel/" target="_blank" rel="noopener noreferrer">打开路书 · 有口令</a></span>
         </div>
-        <div class="row">
-          <span class="k">GitHub</span>
-          <a id="gh" href="https://github.com/techgrur" target="_blank" rel="me noopener noreferrer">github.com/techgrur</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 国漫 -->
+<section id="anime">
+  <div class="wrap">
+    <div class="sec-h rv"><h2>国漫</h2><span class="tag"><b>//</b> 02</span></div>
+    <div class="anime rv">
+      <p>喜欢国漫里的山水与江湖气，也愿意看它们一点点变好。</p>
+      <p class="quote">追得不多。遇到好的画面和配乐，会记很久。</p>
+      <div class="kw"><span>东方美学</span><span>画面</span><span>配乐</span><span>江湖气</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 徒步 -->
+<section id="hike">
+  <div class="wrap">
+    <div class="sec-h rv"><h2>徒步</h2><span class="tag"><b>//</b> 03</span></div>
+
+    <figure class="banner-fig rv">
+      <div class="photo banner" data-lb data-cap="云海 · 日出" data-r="21/9" tabindex="0" role="button" aria-label="查看大图：云海日出">
+        <img src="assets/hike-sunrise.webp" width="1200" height="514" loading="lazy" decoding="async"
+             alt="日出时的云海：山脊从橙金色的雾气里露出来，云层被染成暖色">
+        <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+        <figcaption>云海 · 日出</figcaption>
+      </div>
+    </figure>
+
+    <div class="duo rv">
+      <div class="hike-copy">
+        <p>周末大多交给山路。走得不算多，一天十来公里，回来把路线、照片整理成路书，下次好照着走。</p>
+        <ul class="trips">
+          <li><strong>乌龙古道 · 八都岕</strong><small>约 12 km · 17 个打卡点 · 深秋银杏</small></li>
+          <li><strong>十字裤 · 黄金谷</strong><small>约 11.5 km · 最高点 970 m · 两天往返</small></li>
+          <li><strong>无锡周边 · 山林步道</strong><small>周末短线，轻装当天回</small></li>
+        </ul>
+      </div>
+      <figure>
+        <div class="photo" data-lb data-cap="山寺 · 云雾" data-r="3/4" tabindex="0" role="button" aria-label="查看大图：山寺云雾">
+          <img src="assets/hike-pagoda.webp" width="828" height="1104" loading="lazy" decoding="async"
+               alt="云雾里的山寺：青灰瓦顶层层叠叠，檐角挂着红灯笼，远处山头被薄雾裹住">
+          <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+          <figcaption>山寺 · 云雾</figcaption>
         </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 联系 -->
+<section id="contact">
+  <div class="wrap contact">
+    <div class="sec-h rv"><h2>联系</h2><span class="tag"><b>//</b> 04</span></div>
+    <div class="rv">
+      <p>有想聊的，发邮件就好。</p>
+      <div class="mail">
+        <code id="mail">205193@qq.com</code>
+        <button class="copy" id="copy" type="button">复制邮箱</button>
+      </div>
+      <div class="hint" id="hint" role="status" aria-live="polite"></div>
+      <div style="margin-top:10px">
+        <a class="gh" href="https://github.com/techgrur" target="_blank" rel="me noopener noreferrer">GitHub · techgrur</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 </main>
 
-<footer>
-  <small>© 2026 · 无锡 · 单文件手写，无追踪脚本</small>
-</footer>
+<footer><div class="wrap">© 2026 · 无锡 · 手写，无追踪脚本</div></footer>
+
+<!-- 灯箱 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="图片查看">
+  <button class="x" id="lbX" type="button" aria-label="关闭">×</button>
+  <button class="pv" id="lbP" type="button" aria-label="上一张">←</button>
+  <button class="nx" id="lbN" type="button" aria-label="下一张">→</button>
+  <div class="lb-stage" id="lbS"></div>
+  <div class="lb-cap" id="lbC"></div>
+</div>
 
 <script>
 (function(){
-  'use strict';
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 入场：每个元素只触发一次 */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    rv.forEach(function(el){io.observe(el);});
+  }else{rv.forEach(function(el){el.classList.add('in');});}
 
-  /* ---------- 邮箱 ---------- */
-  var mailEl = document.getElementById('mail');
-  var addr = mailEl.textContent.trim();
+  /* 导航当前章节 */
+  var links=document.querySelectorAll('nav li a'),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});var a=map[e.target.id];if(a)a.classList.add('on');}
+    });},{rootMargin:'-45% 0px -50% 0px'});
+    ['works','anime','hike','contact'].forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s);});
+  }
 
-  var btn = document.getElementById('copy'), tip = document.getElementById('tip'), timer;
-  function flash(ok){
-    btn.classList.toggle('done', ok);
-    btn.textContent = ok ? '已复制' : '复制邮箱';
-    tip.textContent = ok ? '' : '复制失败，请长按或手动选择邮箱';
-    clearTimeout(timer);
-    timer = setTimeout(function(){ btn.classList.remove('done'); btn.textContent = '复制邮箱'; tip.textContent=''; }, 1500);
+  /* 邮箱复制 */
+  var btn=document.getElementById('copy'),hint=document.getElementById('hint'),mail=document.getElementById('mail'),t;
+  function done(ok){
+    clearTimeout(t);
+    hint.textContent=ok?'已复制到剪贴板':'复制失败，请长按/选中上方邮箱手动复制';
+    if(ok){btn.classList.add('ok');btn.textContent='已复制 ✓';}
+    t=setTimeout(function(){btn.classList.remove('ok');btn.textContent='复制邮箱';hint.textContent='';},2200);
   }
-  function fallbackCopy(){
-    var ta = document.createElement('textarea');
-    ta.value = addr; ta.setAttribute('readonly','');
-    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-    document.body.appendChild(ta); ta.select();
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch(e){}
-    document.body.removeChild(ta);
-    flash(ok);
+  function fallback(txt){
+    var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);done(ok);
   }
-  btn.addEventListener('click', function(){
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(addr).then(function(){ flash(true); }, fallbackCopy);
-    } else { fallbackCopy(); }
+  btn.addEventListener('click',function(){
+    var txt=mail.textContent.trim();
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){done(true);},function(){fallback(txt);});}
+    else fallback(txt);
   });
 
-  /* ---------- 终端打字机 ---------- */
-  var term = document.getElementById('term');
-  var steps = [
-    {cmd:'$ whoami', out:'无锡 · 徒步 / 国漫'},
-    {cmd:'$ cat about.txt', out:'周末交给山路，晚上交给国漫。\n这个页面跑在三台免费的 ARM 小机器上。\n这里收着一些做过的小东西和走过的路。'}
-  ];
-  var caret = document.createElement('span'); caret.className = 'caret';
-  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-  function mk(cls){ var d = document.createElement('div'); d.className = cls; term.appendChild(d); return d; }
-  async function typeInto(el, text){
-    for (var i = 0; i < text.length; i++){
-      el.textContent += text[i];
-      await sleep(text[i] === ' ' ? 30 : 55);
+  /* 灯箱：←/→/Esc、点击遮罩关闭、触摸滑动、锁定背景滚动 */
+  var items=[].slice.call(document.querySelectorAll('[data-lb]'));
+  var lb=document.getElementById('lb'),stage=document.getElementById('lbS'),cap=document.getElementById('lbC');
+  var cur=0,last=null,sx=null;
+  function render(){
+    var el=items[cur],c=el.cloneNode(true);
+    c.removeAttribute('data-lb');c.removeAttribute('tabindex');c.removeAttribute('role');
+    c.classList.remove('banner');c.style.height='100%';
+    var fc=c.querySelector('figcaption');if(fc)fc.remove();
+    stage.innerHTML='';stage.appendChild(c);
+    stage.style.setProperty('--r',el.getAttribute('data-r')||'3/2');
+    cap.innerHTML='<b>'+(cur+1)+' / '+items.length+'</b>'+(el.getAttribute('data-cap')||'');
+  }
+  function open(i){last=document.activeElement;cur=i;render();lb.classList.add('open');document.body.classList.add('lock');document.getElementById('lbX').focus();}
+  function close(){lb.classList.remove('open');document.body.classList.remove('lock');if(last)last.focus();}
+  function go(d){cur=(cur+d+items.length)%items.length;render();}
+  items.forEach(function(el,i){
+    el.addEventListener('click',function(){open(i);});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i);}});
+  });
+  document.getElementById('lbX').addEventListener('click',close);
+  document.getElementById('lbP').addEventListener('click',function(){go(-1);});
+  document.getElementById('lbN').addEventListener('click',function(){go(1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')go(-1);
+    else if(e.key==='ArrowRight')go(1);
+    else if(e.key==='Tab'){
+      var f=lb.querySelectorAll('button'),a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}
+      else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
     }
-  }
-  async function playTerm(){
-    for (var s = 0; s < steps.length; s++){
-      var c = mk('cmd'); c.appendChild(caret);
-      var holder = document.createElement('span'); c.insertBefore(holder, caret);
-      await typeInto(holder, steps[s].cmd);
-      await sleep(250);
-      var o = mk('out'); o.textContent = steps[s].out;
-      term.appendChild(caret);
-      await sleep(350);
-    }
-  }
-  function showTermStatic(){
-    steps.forEach(function(s){
-      mk('cmd').textContent = s.cmd;
-      mk('out').textContent = s.out;
-    });
-    term.appendChild(caret);
-  }
-  if (reduce) showTermStatic(); else playTerm();
-
-  /* ---------- canvas 点阵背景 ---------- */
-  var cv = document.getElementById('bg'), cx = cv.getContext('2d');
-  var W = 0, H = 0, dots = [], last = 0, raf = 0;
-  function resize(){
-    var r = window.devicePixelRatio || 1;
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = W * r; cv.height = H * r;
-    cx.setTransform(r,0,0,r,0,0);
-    var n = Math.min(90, Math.floor(W * H / 16000));
-    dots = [];
-    for (var i = 0; i < n; i++){
-      dots.push({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.25, vy:(Math.random()-.5)*.25});
-    }
-    draw();
-  }
-  function step(){
-    for (var i = 0; i < dots.length; i++){
-      var d = dots[i];
-      d.x += d.vx; d.y += d.vy;
-      if (d.x < 0 || d.x > W) d.vx *= -1;
-      if (d.y < 0 || d.y > H) d.vy *= -1;
-    }
-  }
-  function draw(){
-    cx.clearRect(0,0,W,H);
-    for (var i = 0; i < dots.length; i++){
-      var a = dots[i];
-      cx.fillStyle = 'rgba(0,229,160,.45)';
-      cx.beginPath(); cx.arc(a.x, a.y, 1.4, 0, 6.2832); cx.fill();
-      for (var j = i + 1; j < dots.length; j++){
-        var b = dots[j], dx = a.x - b.x, dy = a.y - b.y, dist = Math.sqrt(dx*dx + dy*dy);
-        if (dist < 110){
-          cx.strokeStyle = 'rgba(0,229,160,' + (0.16 * (1 - dist/110)).toFixed(3) + ')';
-          cx.lineWidth = 1;
-          cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
-        }
-      }
-    }
-  }
-  function tick(t){
-    if (t - last >= 33){ last = t; step(); draw(); }
-    raf = requestAnimationFrame(tick);
-  }
-  function start(){ if (!raf && !reduce) raf = requestAnimationFrame(tick); }
-  function stop(){ if (raf){ cancelAnimationFrame(raf); raf = 0; } }
-  var rt;
-  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(resize, 150); });
-  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
-  resize(); start();
-
-  /* ---------- 滚动浮现 + 导航高亮 ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)){
-    reveals.forEach(function(el){ el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, {threshold:.12});
-    reveals.forEach(function(el){ io.observe(el); });
-  }
-
-  var links = document.querySelectorAll('nav a[data-s]');
-  function setOn(id){
-    links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-s') === id); });
-  }
-  setOn('top');
-  if ('IntersectionObserver' in window){
-    var so = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if (!e.isIntersecting) return;
-        if (window.scrollY < 80 && e.target.id !== 'top') return;
-        setOn(e.target.id);
-      });
-    }, {rootMargin:'-45% 0px -50% 0px'});
-    ['top','works','travel','contact'].forEach(function(id){
-      var el = document.getElementById(id); if (el) so.observe(el);
-    });
-    window.addEventListener('scroll', function(){
-      if (window.scrollY < 80) setOn('top');
-    }, {passive:true});
-  }
+  });
+  lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){
+    if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
+    if(Math.abs(dx)>50)go(dx<0?1:-1);
+  });
 })();
 </script>
 </body>
