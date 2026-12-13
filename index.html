@@ -111,9 +111,16 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .kw{display:flex;flex-wrap:wrap;gap:8px}
 .kw span{font-family:var(--mono);font-size:12px;color:var(--mute);border:1px solid var(--line);padding:3px 10px}
 
-/* 国漫配乐：网易云官方外链播放器（iframe 跨域，皮肤由网易云控制，这里只做外框与限宽） */
+/* 国漫配乐：该曲为网易云 VIP 曲目，外链播放器取不到音频流，改为跳官方歌曲页的大按钮（站内不存音频、不自动播） */
 .music{margin-top:22px;max-width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:12px 12px 10px}
-.music iframe{display:block;width:100%;max-width:100%;height:66px;border:1px solid var(--line);border-radius:4px;background:#0f1216}
+.music .mbtn{display:flex;align-items:center;gap:12px;min-height:56px;padding:15px 18px;background:#0f1216;
+  border:1px solid rgba(201,162,74,.5);border-radius:4px;color:var(--text);
+  transition:border-color .2s,background .2s,color .2s}
+.music .mbtn:hover,.music .mbtn:active{border-color:var(--gold);background:#151a21;color:var(--gold)}
+.music .mbtn .mi{font-size:14px;color:var(--gold);line-height:1}
+.music .mbtn .mt{font-size:15px;letter-spacing:.01em}
+.music .mbtn .mx{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--dim)}
+.music .mbtn:hover .mx{color:var(--gold)}
 .music .mcap{display:block;margin-top:9px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.02em}
 
 /* 徒步 */
@@ -131,7 +138,7 @@ figcaption{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px 12px
   background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}
 figure{margin:0}
 .photo:hover{border-color:rgba(201,162,74,.5)}
-.photo:focus-visible,figure:focus-visible,.copy:focus-visible,.lb button:focus-visible,nav a:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.photo:focus-visible,figure:focus-visible,.copy:focus-visible,.lb button:focus-visible,nav a:focus-visible,.music .mbtn:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 
 /* 联系 */
 .contact p{color:var(--mute);margin-bottom:22px}
@@ -278,10 +285,15 @@ footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0));border-top:1px 
         <p>喜欢国漫里的山水与江湖气，也愿意看它们一点点变好。</p>
         <p class="quote">追得不多。遇到好的画面和配乐，会记很久。</p>
         <div class="kw"><span>东方美学</span><span>画面</span><span>配乐</span><span>江湖气</span></div>
-        <!-- 配乐：只用网易云官方外链播放器，auto=0 不自动播放，点播放才出声；站内不存任何音频文件 -->
+        <!-- 配乐：该曲是网易云 VIP 曲目，外链播放器取不到音频流（enhance/player/url 返回 code -110），改为跳官方歌曲页；站内不存任何音频文件，不自动播放 -->
         <div class="music">
-          <iframe src="https://music.163.com/outchain/player?type=2&id=25917067&auto=0&height=66" width="100%" height="66" frameborder="no" marginwidth="0" marginheight="0" loading="lazy" title="网易云音乐外链播放器：姬神《千年の祈り》"></iframe>
-          <span class="mcap">姬神《千年の祈り》· 网易云外链</span>
+          <a class="mbtn" href="https://music.163.com/song?id=25917067" target="_blank" rel="noopener noreferrer"
+             aria-label="在网易云音乐新窗口打开 姬神《千年の祈り》">
+            <span class="mi" aria-hidden="true">▶</span>
+            <span class="mt">山楂啊梨 · 千年の祈り</span>
+            <span class="mx" aria-hidden="true">网易云 ↗</span>
+          </a>
+          <span class="mcap">姬神《千年の祈り》· 网易云官方页 · VIP 曲目，需在网易云登录会员后播放</span>
         </div>
       </div>
       <figure class="anime-fig rv">
