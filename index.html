@@ -97,7 +97,14 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .plk small{font-family:var(--mono);font-size:11px;color:var(--dim)}
 .trip-more{margin-top:12px}
 
-/* 国漫 */
+/* 国漫：左文右图 */
+.anime-grid{display:grid;grid-template-columns:1fr .85fr;gap:38px;align-items:start}
+.anime-grid .anime{min-width:0}
+.anime-fig{margin:0}
+/* 海报光比小，影调比实拍那档轻一点，金线才不发灰；暗角也收一点，底部剧名不被压暗 */
+.anime-fig .photo{aspect-ratio:1000/837;cursor:zoom-in}
+.anime-fig .photo img{filter:saturate(.94) contrast(1.05) brightness(.96)}
+.anime-fig .photo::after{background:radial-gradient(ellipse at center,transparent 64%,rgba(0,0,0,.24) 100%)}
 .anime p{color:var(--mute);margin-bottom:16px;max-width:34em}
 .anime p:last-of-type{margin-bottom:20px}
 .anime .quote{color:var(--text);border-left:1px solid rgba(201,162,74,.5);padding-left:16px;max-width:30em}
@@ -156,6 +163,7 @@ footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0));border-top:1px 
   .duo{grid-template-columns:1fr;gap:18px}
   .duo .photo{aspect-ratio:16/10}
   .duo .photo img{object-position:center 30%}
+  .anime-grid{grid-template-columns:1fr;gap:26px}
 }
 /* 手机：单列 */
 @media (max-width:640px){
@@ -260,10 +268,20 @@ footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0));border-top:1px 
 <section id="anime">
   <div class="wrap">
     <div class="sec-h rv"><h2>国漫</h2><span class="tag"><b>//</b> 02</span></div>
-    <div class="anime rv">
-      <p>喜欢国漫里的山水与江湖气，也愿意看它们一点点变好。</p>
-      <p class="quote">追得不多。遇到好的画面和配乐，会记很久。</p>
-      <div class="kw"><span>东方美学</span><span>画面</span><span>配乐</span><span>江湖气</span></div>
+    <div class="anime-grid">
+      <div class="anime rv">
+        <p>喜欢国漫里的山水与江湖气，也愿意看它们一点点变好。</p>
+        <p class="quote">追得不多。遇到好的画面和配乐，会记很久。</p>
+        <div class="kw"><span>东方美学</span><span>画面</span><span>配乐</span><span>江湖气</span></div>
+      </div>
+      <figure class="anime-fig rv">
+        <!-- 《万妖图录传》第十五季官方海报：裁去顶部预约量宣传与底部上线日期/推广文案，只留人物与剧名 -->
+        <div class="photo" data-lb data-cap="《万妖图录传》第十五季 · 姜月初" data-r="1000/837" tabindex="0" role="button" aria-label="查看大图：《万妖图录传》第十五季 姜月初">
+          <img src="assets/anime-jiangyuechu.webp" width="1000" height="837" loading="lazy" decoding="async"
+               alt="《万妖图录传》第十五季海报：姜月初一身白衣，长发束起，右手向前探出，衣袂与金线缠在云雾之间">
+          <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+        </div>
+      </figure>
     </div>
     <div class="ports rv">
       <a href="https://deck.205193.xyz/anime/" target="_blank" rel="noopener noreferrer">追番笔记 <small>有口令</small></a>
